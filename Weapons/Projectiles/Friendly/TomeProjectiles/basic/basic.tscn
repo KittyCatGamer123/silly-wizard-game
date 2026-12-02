@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://3d0t7fmllirf"]
+
+[ext_resource type="Script" uid="uid://b68tsavldm526" path="res://Weapons/Projectiles/Friendly/TomeProjectiles/LineProjectileAi.gd" id="1_6t4j3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6t4j3"]
+radius = 4.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_6t4j3"]
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_uqifk"]
+colors = PackedColorArray(1, 1, 1, 0.47058824, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ricj5"]
+gradient = SubResource("Gradient_uqifk")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_am13a"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 5.0
+direction = Vector3(0, 0, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 15.0
+gravity = Vector3(0, 0, 0)
+scale_min = 2.0
+scale_max = 5.0
+color = Color(1, 0.9764706, 0.8117647, 1)
+color_ramp = SubResource("GradientTexture1D_ricj5")
+
+[node name="Basic" type="Area2D" unique_id=907174498 node_paths=PackedStringArray("projectile_area2d", "surrounding_particles")]
+script = ExtResource("1_6t4j3")
+projectile_area2d = NodePath(".")
+surrounding_particles = NodePath("Surrounding")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1483539994]
+color = Color(0.9999998, 0.9872832, 0.8938952, 1)
+polygon = PackedVector2Array(-4, 0, 0, 4, 4, 0, 0, -4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=441628236]
+shape = SubResource("CircleShape2D_6t4j3")
+
+[node name="Surrounding" type="GPUParticles2D" parent="." unique_id=1988588759]
+material = SubResource("CanvasItemMaterial_6t4j3")
+amount = 60
+process_material = SubResource("ParticleProcessMaterial_am13a")

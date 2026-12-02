@@ -40,7 +40,12 @@ func reset_interface() -> void:
 	hurt_overlay.self_modulate = Color("FFF0")
 	hurt_overlay.visible = true
 	
-	var level_title: String = "Floor " + GameTools.value_to_roman_numeral(game_reference.LEVEL_ID)
+	var level_title: String
+	if game_reference.LEVEL_ID == -1:
+		level_title = "Chamber " + GameTools.value_to_roman_numeral(GameData.LEVEL)
+	else:
+		level_title = "Floor " + GameTools.value_to_roman_numeral(game_reference.LEVEL_ID)
+	
 	level_number.text = level_title
 	level_display_start.text = level_title
 	

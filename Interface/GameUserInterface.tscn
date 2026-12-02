@@ -7,7 +7,7 @@
 [ext_resource type="Shader" uid="uid://ddmgwm5h2f5pg" path="res://Resources/gradient_overlay.gdshader" id="4_jg086"]
 [ext_resource type="Texture2D" uid="uid://bmuwkbpd5jm3l" path="res://Interface/InterfaceAssets/panel_ui.png" id="5_e75oj"]
 [ext_resource type="Texture2D" uid="uid://b4seh4020c248" path="res://Weapons/Charges/charge_starspread.png" id="6_eg6o4"]
-[ext_resource type="Texture2D" uid="uid://bnekufayehta" path="res://Weapons/Tomes/fireball.png" id="8_7pfls"]
+[ext_resource type="Texture2D" uid="uid://dakd54pkcqusc" path="res://Weapons/Tomes/basic.png" id="8_7pfls"]
 [ext_resource type="Texture2D" uid="uid://cvo45swx86f6x" path="res://Weapons/Engravings/homing.png" id="8_xk1xd"]
 [ext_resource type="Texture2D" uid="uid://cw33j61b4iw0m" path="res://Weapons/Accessories/acc_none.png" id="9_63o1w"]
 [ext_resource type="Shader" uid="uid://do6hhl31g8ohl" path="res://Resources/text_glint.gdshader" id="10_nq6uu"]
@@ -129,8 +129,8 @@ _data = {
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rcggt"]
 shader = ExtResource("4_jg086")
-shader_parameter/first_color = Color(0.3666668, 0, 1, 0.4627451)
-shader_parameter/second_color = Color(1, 0.100000024, 0.69999987, 0.27058825)
+shader_parameter/first_color = Color(0.84, 0.43050003, 0.294, 0.78431374)
+shader_parameter/second_color = Color(0.84, 0.75096, 0.3948, 0.64705884)
 shader_parameter/position = 0.0
 shader_parameter/size = 1.5000000475
 shader_parameter/angle = 329.3410156436975
@@ -745,7 +745,6 @@ vertical_alignment = 1
 libraries/ = SubResource("AnimationLibrary_tbj8u")
 
 [node name="HurtOverlay" type="TextureRect" parent="." unique_id=1659104279]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -754,7 +753,6 @@ grow_vertical = 2
 texture = SubResource("GradientTexture2D_b6usf")
 
 [node name="LevelTransitionOverlay" type="ColorRect" parent="." unique_id=661213477]
-visible = false
 material = SubResource("ShaderMaterial_fpnu5")
 anchors_preset = 15
 anchor_right = 1.0

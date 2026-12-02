@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cnkdcugkgl487"]
+
+[ext_resource type="Script" uid="uid://beqhyw71r0u0q" path="res://Levels/Components/TrainingDummy.gd" id="1_clphw"]
+[ext_resource type="Texture2D" uid="uid://dwrvg0ooj272t" path="res://Levels/Components/TrainingDummy.png" id="2_ehqwt"]
+[ext_resource type="PackedScene" uid="uid://dxxunw4dmtmvi" path="res://Entities/onfire_debuff.tscn" id="3_2im3m"]
+[ext_resource type="PackedScene" uid="uid://28ojpbkraku8" path="res://Entities/weakened_debuff.tscn" id="4_rvi48"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_knnbg"]
+
+[node name="TrainingDummy" type="Area2D" unique_id=867418677 groups=["Enemy"]]
+scale = Vector2(2, 2)
+script = ExtResource("1_clphw")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1696965405]
+texture = ExtResource("2_ehqwt")
+offset = Vector2(6, 17)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=812381322]
+position = Vector2(6.375, 27.864128)
+shape = SubResource("RectangleShape2D_knnbg")
+
+[node name="BodyEdge" type="Marker2D" parent="." unique_id=1750817999]
+position = Vector2(11, 36)
+
+[node name="onfire_debuff" parent="." unique_id=1481212117 instance=ExtResource("3_2im3m")]
+position = Vector2(5.5, 28)
+emitting = false
+
+[node name="WeakenedProjectile" parent="." unique_id=284615022 instance=ExtResource("4_rvi48")]
+position = Vector2(5.5, 27.999998)
+emitting = false

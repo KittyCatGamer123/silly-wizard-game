@@ -21,6 +21,10 @@ var direction := Vector2.ZERO
 var alive: bool = true
 var time_alive = 0.0
 
+func _enter_tree() -> void:
+	if surrounding_particles:
+		surrounding_particles.visibility_rect = Rect2(-1000,-1000,2000,2000)
+
 func _process(delta: float) -> void:
 	projectile_update(delta)
 	
@@ -82,8 +86,10 @@ func end_projectile() -> void:
 		projectile_area2d.set_deferred("monitoring", false)
 		projectile_area2d.set_deferred("monitorable", false)
 	
-	if surrounding_particles:
+	if projectile_lighting: 
 		create_tween().tween_property(projectile_lighting, "color", Color("#0000"), 0.75)
+	
+	if surrounding_particles:
 		surrounding_particles.emitting = false
 	
 	if projectile_rigidbody:

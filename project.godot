@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Spell Tomes: Temple of Chaos"
-run/main_scene="uid://dpic5mn8gtkor"
+run/main_scene="uid://ccyixwgepnb0d"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="uid://cxe6caowi056h"
 

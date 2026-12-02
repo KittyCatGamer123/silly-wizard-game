@@ -90,6 +90,7 @@ collision_layer = 2
 physics_material_override = SubResource("PhysicsMaterial_5dmus")
 
 [node name="HitBox" type="Area2D" parent="ProjectileBody" unique_id=1654334790]
+visible = false
 scale = Vector2(1.5, 1.5)
 collision_layer = 2
 
@@ -107,6 +108,7 @@ scale = Vector2(0.70270276, 0.70270276)
 texture = ExtResource("2_ocx6f")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ProjectileBody" unique_id=1939929871]
+visible = false
 shape = SubResource("CircleShape2D_3lkrh")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="ProjectileBody" unique_id=892930163]

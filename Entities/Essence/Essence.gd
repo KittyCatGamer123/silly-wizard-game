@@ -1,5 +1,5 @@
 extends Area2D
-class_name Essence
+class_name EssenceDrop
 
 @onready var light: PointLight2D = $PointLight2D
 

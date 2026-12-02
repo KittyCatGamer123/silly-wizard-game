@@ -1,5 +1,5 @@
 Name,Id,BaseDamage,Knockback,UseTime,Mana,Lifetime,ProjSpeed,Colour1,Colour2,EssenceCost,CraftRequires,Desc
-Basic,basic,3.0,75,0.75,15,1.5,400,#ffffcf,#ffffcf,0,,A tome with a simple projectile. Designed to be evolved into other tomes.
+Basic,basic,3.0,150,0.75,15,1.5,400,#d66e4bc8,#d6bf65a5,0,,A tome with a simple projectile. Designed to be evolved into other tomes.
 Riptide,riptide,7.0,600,0.75,35,3,200,#00dbc98a,#0080c4d7,50,basic,
 Skullbreak,skullbreak,6.0,150,0.65,25,1.5,300,#6100b0bd,#6100b0bd,50,basic,
 Tesla,tesla,5.0,200,0.6,20,1,600,#5e00ff76,#ff1ab245,50,basic,

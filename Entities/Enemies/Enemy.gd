@@ -84,7 +84,7 @@ func enemy_death():
 	
 	attack_area.set_deferred("monitoring", false)
 	
-	var es: Essence = GameData.EssenceScene.instantiate()
+	var es: EssenceDrop = GameData.EssenceScene.instantiate()
 	es.essence_drop = essence_drop
 	get_tree().current_scene.call_deferred("add_child", es)
 	es.position = global_position
