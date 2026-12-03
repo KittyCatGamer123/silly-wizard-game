@@ -37,6 +37,28 @@ shader_parameter/rectColor = Color(1, 1, 1, 1)
 shader_parameter/burnColor = Color(1, 0.4, 0.05, 1)
 shader_parameter/charColor = Color(1, 0.050980393, 0.050980393, 1)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_46bdp"]
+atlas = ExtResource("2_46bdp")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rw70m"]
+atlas = ExtResource("2_46bdp")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t6xkw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_46bdp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rw70m")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
 [sub_resource type="Gradient" id="Gradient_t6xkw"]
 offsets = PackedFloat32Array(0.5081967, 1)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
@@ -63,10 +85,10 @@ color_ramp = SubResource("GradientTexture1D_t6xkw")
 hue_variation_min = -0.050000023
 hue_variation_max = 0.049999975
 
-[node name="RiptideProjectile" type="Node2D" unique_id=2073214787 node_paths=PackedStringArray("projectile_area2d", "projectile_sprite", "projectile_lighting", "surrounding_particles")]
+[node name="RiptideProjectile" type="Node2D" unique_id=2073214787 node_paths=PackedStringArray("projectile_area2d", "projectile_frames", "projectile_lighting", "surrounding_particles")]
 script = ExtResource("1_46bdp")
 projectile_area2d = NodePath("Area2D")
-projectile_sprite = NodePath("Wave")
+projectile_frames = NodePath("Wave")
 projectile_lighting = NodePath("PointLight2D")
 surrounding_particles = NodePath("GPUParticles2D")
 
@@ -82,10 +104,11 @@ scale = Vector2(1.640625, 1.640625)
 energy = 1.5
 texture = SubResource("GradientTexture2D_uuy8v")
 
-[node name="Wave" type="Sprite2D" parent="." unique_id=17645286]
+[node name="Wave" type="AnimatedSprite2D" parent="." unique_id=1778144856]
 material = SubResource("ShaderMaterial_mj8kn")
-scale = Vector2(0.6896553, 0.6896552)
-texture = ExtResource("2_46bdp")
+scale = Vector2(1.6250001, 1.6249999)
+sprite_frames = SubResource("SpriteFrames_t6xkw")
+frame_progress = 0.93924654
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1779413351]
 amount = 55

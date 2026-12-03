@@ -2,7 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://cradsv22svkdj" path="res://Resources/death_fire.gdshader" id="1_paqrr"]
 [ext_resource type="Script" uid="uid://dw4rw2xg2s7nj" path="res://Weapons/Projectiles/Friendly/TomeProjectiles/vicarious/VicariousProjectileAi.gd" id="1_rrhsh"]
-[ext_resource type="Texture2D" uid="uid://b1gafjq1l8g4" path="res://Weapons/Projectiles/Friendly/TomeProjectiles/skullbreak/skullbreak.png" id="2_rrhsh"]
+[ext_resource type="Texture2D" uid="uid://ciybj1exxdbip" path="res://Weapons/Projectiles/Friendly/TomeProjectiles/vicarious/vicarious.png" id="3_rrhsh"]
 [ext_resource type="Texture2D" uid="uid://bb4pxdmcc20jf" path="res://Entities/particle.png" id="3_sj70t"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_n1eua"]
@@ -26,6 +26,28 @@ shader_parameter/noiseTexture = SubResource("NoiseTexture2D_fgak3")
 shader_parameter/rectColor = Color(1, 0.56, 0.5673332, 1)
 shader_parameter/burnColor = Color(1, 0.4, 0.05, 1)
 shader_parameter/charColor = Color(1, 0.050980393, 0.050980393, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sj70t"]
+atlas = ExtResource("3_rrhsh")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_puybv"]
+atlas = ExtResource("3_rrhsh")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1ay4j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sj70t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_puybv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_35wy0"]
 light_mode = 1
@@ -77,10 +99,10 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0, 1)
 
-[node name="VicariousProjectile" type="Node2D" unique_id=1226514019 node_paths=PackedStringArray("projectile_area2d", "projectile_sprite", "projectile_lighting", "surrounding_particles")]
+[node name="VicariousProjectile" type="Node2D" unique_id=1226514019 node_paths=PackedStringArray("projectile_area2d", "projectile_frames", "projectile_lighting", "surrounding_particles")]
 script = ExtResource("1_rrhsh")
 projectile_area2d = NodePath("Area2D")
-projectile_sprite = NodePath("Skull")
+projectile_frames = NodePath("Skull")
 projectile_lighting = NodePath("PointLight2D")
 surrounding_particles = NodePath("Surrounding")
 
@@ -91,10 +113,12 @@ collision_layer = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1008622704]
 shape = SubResource("CircleShape2D_n1eua")
 
-[node name="Skull" type="Sprite2D" parent="." unique_id=773908110]
+[node name="Skull" type="AnimatedSprite2D" parent="." unique_id=1010698622]
 material = SubResource("ShaderMaterial_krt5l")
-scale = Vector2(0.84210527, 0.8421053)
-texture = ExtResource("2_rrhsh")
+position = Vector2(0, 1)
+scale = Vector2(1.375, 1.3750001)
+sprite_frames = SubResource("SpriteFrames_1ay4j")
+frame_progress = 0.14551176
 
 [node name="Surrounding" type="GPUParticles2D" parent="." unique_id=725654686]
 self_modulate = Color(0.60133314, 0, 0.82, 1)
@@ -107,6 +131,6 @@ process_material = SubResource("ParticleProcessMaterial_22n46")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1635256134]
 position = Vector2(-3.9999995, 0)
-scale = Vector2(1.125, 0.86929417)
-energy = 3.0
+scale = Vector2(1.2187499, 0.94173527)
+energy = 2.0
 texture = SubResource("GradientTexture2D_rrhsh")

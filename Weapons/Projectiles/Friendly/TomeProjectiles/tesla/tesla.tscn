@@ -4,9 +4,7 @@
 [ext_resource type="Shader" uid="uid://cradsv22svkdj" path="res://Resources/death_fire.gdshader" id="2_yqdx3"]
 [ext_resource type="Texture2D" uid="uid://b4xxklamjg5ca" path="res://Weapons/Projectiles/Friendly/TomeProjectiles/tesla/tesla.png" id="3_yqdx3"]
 [ext_resource type="Material" uid="uid://yu3awod8slse" path="res://Resources/lightning_shader.tres" id="4_1esrv"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1esrv"]
-size = Vector2(8.666666, 2.6666667)
+[ext_resource type="Texture2D" uid="uid://5bankybk3pcy" path="res://Weapons/Projectiles/Friendly/TomeProjectiles/tesla/teslaball.png" id="4_ljtuj"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_yqdx3"]
 light_mode = 1
@@ -40,6 +38,9 @@ turbulence_influence_max = 1.0
 turbulence_initial_displacement_min = 1.0000015
 turbulence_initial_displacement_max = 100.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_ljtuj"]
+radius = 5.0
+
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_yqdx3"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1esrv"]
@@ -59,6 +60,28 @@ shader_parameter/rectColor = Color(1, 1, 1, 1)
 shader_parameter/burnColor = Color(1, 0.4, 0.05, 1)
 shader_parameter/charColor = Color(1, 0.050980393, 0.050980393, 1)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_1rd0c"]
+atlas = ExtResource("4_ljtuj")
+region = Rect2(0, 0, 31, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kgjdg"]
+atlas = ExtResource("4_ljtuj")
+region = Rect2(31, 0, 31, 23)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x4nva"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1rd0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kgjdg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
 [sub_resource type="Gradient" id="Gradient_l5x6l"]
 offsets = PackedFloat32Array(0, 0.5180723, 0.67469877)
 colors = PackedColorArray(1, 0.42000002, 0.76800025, 1, 0.8, 0, 0.48000032, 1, 0, 0, 0, 1)
@@ -69,20 +92,12 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0, 1)
 
-[node name="TeslaProjectile" type="Node2D" unique_id=1810479558 node_paths=PackedStringArray("projectile_area2d", "projectile_sprite", "projectile_lighting", "surrounding_particles")]
+[node name="TeslaProjectile" type="Node2D" unique_id=1810479558 node_paths=PackedStringArray("projectile_area2d", "projectile_frames", "projectile_lighting", "surrounding_particles")]
 script = ExtResource("1_6svju")
 projectile_area2d = NodePath("Hitbox")
-projectile_sprite = NodePath("Sprite")
+projectile_frames = NodePath("Sprite")
 projectile_lighting = NodePath("PointLight2D")
 surrounding_particles = NodePath("GPUParticles2D")
-
-[node name="Hitbox" type="Area2D" parent="." unique_id=1518178106]
-scale = Vector2(1.5, 1.5)
-collision_layer = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1744543667]
-position = Vector2(-4.333333, 0)
-shape = SubResource("RectangleShape2D_1esrv")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=822857339]
 material = SubResource("CanvasItemMaterial_yqdx3")
@@ -90,11 +105,20 @@ amount = 100
 texture = ExtResource("3_yqdx3")
 process_material = SubResource("ParticleProcessMaterial_yqdx3")
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1434217697]
+[node name="Hitbox" type="Area2D" parent="." unique_id=1518178106]
+scale = Vector2(1.5, 1.5)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1744543667]
+position = Vector2(-3, 0)
+shape = SubResource("CircleShape2D_ljtuj")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=983390379]
 material = SubResource("ShaderMaterial_ljtuj")
-position = Vector2(-5.5, 0)
-scale = Vector2(0.2857143, 0.2857143)
-texture = ExtResource("3_yqdx3")
+position = Vector2(-3.3509316, -0.14285707)
+scale = Vector2(0.7950311, 0.7950311)
+sprite_frames = SubResource("SpriteFrames_x4nva")
+frame_progress = 0.6089875
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=173748976]
 position = Vector2(-3.9999995, 0)

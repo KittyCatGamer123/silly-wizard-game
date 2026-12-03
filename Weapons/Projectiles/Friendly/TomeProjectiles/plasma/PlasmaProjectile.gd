@@ -4,20 +4,24 @@ class_name PlasmaProjectile
 var lightning_material: ShaderMaterial = load("res://Resources/lightning_shader.tres")
 
 func onEnemyHit(enemy_entity: Enemy) -> void:
+	chargeHit(enemy_entity)
+
+func onDummyHit(dummy_entity: TrainingDummy) -> void:
+	chargeHit(dummy_entity)
+
+func chargeHit(hit_entity: Node2D) -> void:
 	if projectile_area2d:
 		projectile_area2d.set_deferred("monitoring", false)
 		projectile_area2d.set_deferred("monitorable", false)
 	
-	enemy_entity.recieve_debuff(GameData.Debuffs.OnFire, 1)
-	
 	# Find all enemies in scene and sort by nearest
-	var enemy_list: Array[Enemy] = []
+	var enemy_list: Array[Node2D] = []
 	for em in get_tree().get_nodes_in_group("Enemy"): 
 		if (em.health > 0) and (em.attack_area.monitorable):
 			enemy_list.append(em)
-	enemy_list.erase(enemy_entity)
+	enemy_list.erase(hit_entity)
 	enemy_list.sort_custom(func(x, y): 
-		return global_position.distance_to(x.global_position) < global_position.distance_to(y.global_position)
+		return projectile_rigidbody.global_position.distance_to(x.global_position) < global_position.distance_to(y.global_position)
 	)
 	
 	# Send bolt to nearest 2 enemies
@@ -28,8 +32,13 @@ func onEnemyHit(enemy_entity: Enemy) -> void:
 		if global_position.distance_to(target.global_position) > 300:
 			continue
 		
-		target.recieve_damage(projectile_damage / 3, projectile_knockback, player_reference.global_position)
-		target.recieve_debuff(GameData.Debuffs.OnFire, 1)
+		if target is Enemy:
+			target.recieve_damage(projectile_damage / 3, projectile_knockback, player_reference.global_position)
+			target.recieve_debuff(GameData.Debuffs.OnFire, 1)
+			
+		elif target is TrainingDummy:
+			target.recieve_hit(projectile_damage / 3, projectile_knockback, player_reference.global_position)
+		
 		
 		if (!target) or target.health <= 0:
 			continue
@@ -41,7 +50,7 @@ func onEnemyHit(enemy_entity: Enemy) -> void:
 		elec_line.texture_mode = Line2D.LINE_TEXTURE_TILE
 		
 		var from_point: Vector2
-		if idx == 0: from_point = enemy_entity.global_position
+		if idx == 0: from_point = hit_entity.global_position
 		else: from_point = nearest_enemies[idx-1].global_position
 		
 		var to_point: Vector2 = target.global_position

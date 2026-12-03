@@ -39,6 +39,28 @@ shader_parameter/rectColor = Color(1, 0.7316667, 0.3, 1)
 shader_parameter/burnColor = Color(1, 0.4, 0.05, 1)
 shader_parameter/charColor = Color(1, 0.050980393, 0.050980393, 1)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_5dmus"]
+atlas = ExtResource("2_ocx6f")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_770y3"]
+atlas = ExtResource("2_ocx6f")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_arjht"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5dmus")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_770y3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_3lkrh"]
 radius = 13.0
 
@@ -77,10 +99,10 @@ color_ramp = SubResource("GradientTexture1D_2l87s")
 hue_variation_min = -0.100000024
 hue_variation_max = 0.09999997
 
-[node name="FireballProjectile" type="Node2D" unique_id=1366519419 node_paths=PackedStringArray("projectile_area2d", "projectile_sprite", "projectile_lighting", "surrounding_particles", "projectile_rigidbody")]
+[node name="FireballProjectile" type="Node2D" unique_id=1366519419 node_paths=PackedStringArray("projectile_area2d", "projectile_frames", "projectile_lighting", "surrounding_particles", "projectile_rigidbody")]
 script = ExtResource("1_3lkrh")
 projectile_area2d = NodePath("ProjectileBody/HitBox")
-projectile_sprite = NodePath("ProjectileBody/Sprite")
+projectile_frames = NodePath("ProjectileBody/Sprite")
 projectile_lighting = NodePath("ProjectileBody/PointLight2D2")
 surrounding_particles = NodePath("ProjectileBody/GPUParticles2D")
 projectile_rigidbody = NodePath("ProjectileBody")
@@ -90,7 +112,6 @@ collision_layer = 2
 physics_material_override = SubResource("PhysicsMaterial_5dmus")
 
 [node name="HitBox" type="Area2D" parent="ProjectileBody" unique_id=1654334790]
-visible = false
 scale = Vector2(1.5, 1.5)
 collision_layer = 2
 
@@ -102,10 +123,11 @@ scale = Vector2(2.2812498, 2.28125)
 energy = 1.5
 texture = SubResource("GradientTexture2D_ocx6f")
 
-[node name="Sprite" type="Sprite2D" parent="ProjectileBody" unique_id=1051782397]
+[node name="Sprite" type="AnimatedSprite2D" parent="ProjectileBody" unique_id=344123951]
 material = SubResource("ShaderMaterial_1a8x3")
-scale = Vector2(0.70270276, 0.70270276)
-texture = ExtResource("2_ocx6f")
+scale = Vector2(1.3750001, 1.3750001)
+sprite_frames = SubResource("SpriteFrames_arjht")
+frame_progress = 0.97455484
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ProjectileBody" unique_id=1939929871]
 visible = false

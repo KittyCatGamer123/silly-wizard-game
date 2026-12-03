@@ -132,7 +132,7 @@ turbulence_initial_displacement_min = 1.490116e-06
 turbulence_initial_displacement_max = 1.0000015
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_am13a"]
-size = Vector2(168, 113)
+size = Vector2(124, 113)
 
 [sub_resource type="Gradient" id="Gradient_8471r"]
 offsets = PackedFloat32Array(0.17067307, 0.49759614, 0.74759614)

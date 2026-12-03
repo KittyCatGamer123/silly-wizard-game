@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dg66stxujpvkj" path="res://Weapons/Projectiles/Friendly/TomeProjectiles/darkflame/DarkflameProjectile.gd" id="1_by85i"]
 [ext_resource type="Shader" uid="uid://cradsv22svkdj" path="res://Resources/death_fire.gdshader" id="1_hx5bh"]
-[ext_resource type="Texture2D" uid="uid://o0n0eymvl08w" path="res://Weapons/Projectiles/Friendly/TomeProjectiles/fireball/fireball.png" id="2_by85i"]
+[ext_resource type="Texture2D" uid="uid://v1gqr6crsh61" path="res://Weapons/Projectiles/Friendly/TomeProjectiles/darkflame/darkflame.png" id="3_by85i"]
 [ext_resource type="Texture2D" uid="uid://bb4pxdmcc20jf" path="res://Entities/particle.png" id="3_qk6tx"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7urhk"]
@@ -38,6 +38,28 @@ shader_parameter/noiseTexture = SubResource("NoiseTexture2D_770y3")
 shader_parameter/rectColor = Color(0.41916662, 0.14999998, 1, 1)
 shader_parameter/burnColor = Color(1, 0.4, 0.05, 1)
 shader_parameter/charColor = Color(1, 0.050980393, 0.050980393, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qk6tx"]
+atlas = ExtResource("3_by85i")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7urhk"]
+atlas = ExtResource("3_by85i")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1ay4j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qk6tx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7urhk")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_j8cwm"]
 radius = 13.0
@@ -77,10 +99,10 @@ color_ramp = SubResource("GradientTexture1D_qk6tx")
 hue_variation_min = -0.100000024
 hue_variation_max = 0.09999997
 
-[node name="DarkflameProjectile" type="Node2D" unique_id=942020461 node_paths=PackedStringArray("projectile_area2d", "projectile_sprite", "projectile_lighting", "surrounding_particles", "projectile_rigidbody")]
+[node name="DarkflameProjectile" type="Node2D" unique_id=942020461 node_paths=PackedStringArray("projectile_area2d", "projectile_frames", "projectile_lighting", "surrounding_particles", "projectile_rigidbody")]
 script = ExtResource("1_by85i")
 projectile_area2d = NodePath("ProjectileBody/HitBox")
-projectile_sprite = NodePath("ProjectileBody/Sprite")
+projectile_frames = NodePath("ProjectileBody/Sprite")
 projectile_lighting = NodePath("ProjectileBody/PointLight2D2")
 surrounding_particles = NodePath("ProjectileBody/GPUParticles2D")
 projectile_rigidbody = NodePath("ProjectileBody")
@@ -94,18 +116,17 @@ scale = Vector2(1.5, 1.5)
 collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ProjectileBody/HitBox" unique_id=113418991]
-visible = false
 shape = SubResource("CircleShape2D_awx68")
 
 [node name="PointLight2D2" type="PointLight2D" parent="ProjectileBody" unique_id=455993017]
-scale = Vector2(2.2812498, 2.28125)
+scale = Vector2(2.5, 2.5000002)
 energy = 1.5
 texture = SubResource("GradientTexture2D_e32wc")
 
-[node name="Sprite" type="Sprite2D" parent="ProjectileBody" unique_id=249054024]
+[node name="Sprite" type="AnimatedSprite2D" parent="ProjectileBody" unique_id=1815293021]
 material = SubResource("ShaderMaterial_48h7m")
-scale = Vector2(0.70270276, 0.70270276)
-texture = ExtResource("2_by85i")
+scale = Vector2(1.3125001, 1.3125)
+sprite_frames = SubResource("SpriteFrames_1ay4j")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ProjectileBody" unique_id=1748355873]
 visible = false

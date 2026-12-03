@@ -3,9 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b4xxklamjg5ca" path="res://Weapons/Projectiles/Friendly/TomeProjectiles/tesla/tesla.png" id="1_pkrjn"]
 [ext_resource type="Script" uid="uid://dvbie1w214o4" path="res://Weapons/Projectiles/Friendly/TomeProjectiles/tesla/TeslaProjectileAi.gd" id="1_vwu02"]
 [ext_resource type="Shader" uid="uid://cradsv22svkdj" path="res://Resources/death_fire.gdshader" id="2_vwu02"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_l3gsv"]
-size = Vector2(8.666666, 2.6666667)
+[ext_resource type="Texture2D" uid="uid://3p7vc1b7n0u8" path="res://Weapons/Projectiles/Friendly/TomeProjectiles/hydropower/hydropower.png" id="4_l3gsv"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_37b0l"]
 light_mode = 1
@@ -39,12 +37,22 @@ turbulence_influence_max = 1.0
 turbulence_initial_displacement_min = 1.0000015
 turbulence_initial_displacement_max = 100.0
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_7wd0a"]
+[sub_resource type="Gradient" id="Gradient_ifwc8"]
+offsets = PackedFloat32Array(0, 0.5180723, 0.67469877)
+colors = PackedColorArray(0.42000002, 1, 0.8936666, 1, 0, 0.54666674, 0.8, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_q8vm1"]
+gradient = SubResource("Gradient_ifwc8")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_37b0l"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1esrv"]
-noise = SubResource("FastNoiseLite_7wd0a")
+noise = SubResource("FastNoiseLite_37b0l")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_by6jr"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0pm3r"]
 shader = ExtResource("2_vwu02")
 shader_parameter/progress = 0.0
 shader_parameter/sprite_size = Vector2(20, 20)
@@ -58,30 +66,37 @@ shader_parameter/rectColor = Color(1, 1, 1, 1)
 shader_parameter/burnColor = Color(1, 0.4, 0.05, 1)
 shader_parameter/charColor = Color(1, 0.050980393, 0.050980393, 1)
 
-[sub_resource type="Gradient" id="Gradient_ifwc8"]
-offsets = PackedFloat32Array(0, 0.5180723, 0.67469877)
-colors = PackedColorArray(0.42000002, 1, 0.8936666, 1, 0, 0.54666674, 0.8, 1, 0, 0, 0, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_37b0l"]
+atlas = ExtResource("4_l3gsv")
+region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_q8vm1"]
-gradient = SubResource("Gradient_ifwc8")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_0pm3r"]
+atlas = ExtResource("4_l3gsv")
+region = Rect2(32, 0, 32, 32)
 
-[node name="HydropowerProjectile" type="Node2D" unique_id=96152517 node_paths=PackedStringArray("projectile_area2d", "projectile_sprite", "projectile_lighting", "surrounding_particles")]
+[sub_resource type="SpriteFrames" id="SpriteFrames_l3gsv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_37b0l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0pm3r")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vwu02"]
+radius = 9.0
+
+[node name="HydropowerProjectile" type="Node2D" unique_id=96152517 node_paths=PackedStringArray("projectile_area2d", "projectile_frames", "projectile_lighting", "surrounding_particles")]
 script = ExtResource("1_vwu02")
 projectile_area2d = NodePath("Hitbox")
-projectile_sprite = NodePath("Sprite")
+projectile_frames = NodePath("Sprite")
 projectile_lighting = NodePath("PointLight2D")
 surrounding_particles = NodePath("GPUParticles2D")
-
-[node name="Hitbox" type="Area2D" parent="." unique_id=1328022981]
-scale = Vector2(1.5, 1.5)
-collision_layer = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1495696574]
-position = Vector2(-4.333333, 0)
-shape = SubResource("RectangleShape2D_l3gsv")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1590581434]
 self_modulate = Color(0, 0.75, 1, 1)
@@ -90,15 +105,22 @@ amount = 100
 texture = ExtResource("1_pkrjn")
 process_material = SubResource("ParticleProcessMaterial_aqcer")
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=868631052]
-self_modulate = Color(0.01999998, 1, 0.8529999, 1)
-material = SubResource("ShaderMaterial_by6jr")
-position = Vector2(-7.5, 0)
-scale = Vector2(0.42857146, 0.42857146)
-texture = ExtResource("1_pkrjn")
-
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1774420844]
 position = Vector2(-3.9999995, 0)
 scale = Vector2(1.125, 0.86929417)
-energy = 3.0
 texture = SubResource("GradientTexture2D_q8vm1")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1681304980]
+material = SubResource("ShaderMaterial_0pm3r")
+position = Vector2(-3.3509316, -0.14285707)
+scale = Vector2(0.9594333, 0.9594333)
+sprite_frames = SubResource("SpriteFrames_l3gsv")
+frame_progress = 0.18296006
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=868176280]
+scale = Vector2(1.5, 1.5)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=175783544]
+position = Vector2(-2.3333335, 0)
+shape = SubResource("CircleShape2D_vwu02")

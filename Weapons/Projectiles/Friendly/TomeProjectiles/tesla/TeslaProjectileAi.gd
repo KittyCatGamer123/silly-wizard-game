@@ -34,6 +34,7 @@ func chargeHit(hit_entity: Node2D) -> void:
 		
 		if target is Enemy:
 			target.recieve_damage(projectile_damage / 3, projectile_knockback, player_reference.global_position)
+			#target.recieve_debuff(GameData.Debuffs.OnFire, 1)
 		elif target is TrainingDummy:
 			target.recieve_hit(projectile_damage / 3, projectile_knockback, player_reference.global_position)
 		

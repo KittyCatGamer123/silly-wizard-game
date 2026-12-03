@@ -86,7 +86,7 @@ texture = SubResource("GradientTexture2D_j8015")
 
 [node name="Skull" type="Sprite2D" parent="." unique_id=1677736906]
 material = SubResource("ShaderMaterial_fks4d")
-scale = Vector2(1.1578948, 1.1578951)
+scale = Vector2(1.7142859, 1.7142862)
 texture = ExtResource("3_fgak3")
 
 [node name="Surrounding" type="GPUParticles2D" parent="." unique_id=2140167976]

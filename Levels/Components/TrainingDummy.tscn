@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://28ojpbkraku8" path="res://Entities/weakened_debuff.tscn" id="4_rvi48"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_knnbg"]
+size = Vector2(15.5, 18.864128)
 
 [node name="TrainingDummy" type="Area2D" unique_id=867418677 groups=["Enemy"]]
 scale = Vector2(2, 2)
@@ -16,7 +17,7 @@ texture = ExtResource("2_ehqwt")
 offset = Vector2(6, 17)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=812381322]
-position = Vector2(6.375, 27.864128)
+position = Vector2(5.25, 28.432064)
 shape = SubResource("RectangleShape2D_knnbg")
 
 [node name="BodyEdge" type="Marker2D" parent="." unique_id=1750817999]

@@ -47,7 +47,7 @@ func _ready() -> void:
 func reset_player_data() -> void:
 	LEVEL = 1
 	
-	var base_tome = get_base_weapon_itemtype("basic")
+	var base_tome = get_base_weapon_itemtype("plasma")
 	#var base_tome = get_base_weapon_itemtype("tesla")
 	#base_tome["Engraving"] = get_base_engrave_itemtype("overcharged")
 	
