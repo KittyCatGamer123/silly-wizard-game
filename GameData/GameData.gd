@@ -37,6 +37,10 @@ enum Debuffs { Weakened, OnFire  }
 const EssenceScene = preload("res://Entities/Essence/Essence.tscn")
 var Essence = 0
 
+# Easter Egg in which player gains 5 Essence for making a dummy fully rotate
+# Only once per run.
+var TrainingDummyRotationEssence: bool = false
+
 func _ready() -> void:
 	WeaponData = _get_weapon_data()
 	EngravingData = _get_engraving_data()
