@@ -21,6 +21,7 @@ var shop_reference: ShopInterface
 @onready var item_desc: Label = $Desc
 @onready var item_evolution: HBoxContainer = $Evolution
 @onready var item_disabled_overlay: NinePatchRect = $DisabledOverlay
+@onready var item_purchased_tick: Label = $DisabledOverlay/Tick
 @onready var item_essence_label: Label = $EssenceContainer/Cost
 @onready var item_copy_counter: Label = $Count
 
@@ -39,9 +40,10 @@ func set_shop_data(incoming_shop_data: Dictionary) -> void:
 			ItemData = GameTools.get_dict_by_keyval(GameData.EngravingData, "Id", ShopData["ItemId"])
 			ItemCost = ItemData["EssenceCost"]
 	
-	update_shop_content()
+	set_shop_visuals()
+	update_affordability()
 
-func update_shop_content() -> void:
+func set_shop_visuals() -> void:
 	match ShopData["Type"]:
 		ShopIds.Tome:
 			item_icon.texture = GameData.get_weapon_sprite(ItemData["Id"])
@@ -87,12 +89,22 @@ func update_shop_content() -> void:
 			item_evolution.visible = false
 		
 	item_essence_label.text = GameTools.value_commas(ItemCost)
-	
-	var can_afford: bool = (GameData.Essence >= ItemCost)
-	item_disabled_overlay.visible = !can_afford
-	disabled = !can_afford
-	
 	item_title.material.set_shader_parameter("text_size", item_title.size)
+
+func update_affordability() -> void:
+	var enough_essence: bool = (GameData.Essence >= ItemCost)
+	var required_tomes: bool = true
+	
+	if ShopData["Type"] == ShopIds.Tome:
+		var evolutions = ItemData["CraftRequires"].split("+")
+		if (len(evolutions) > 0) and evolutions[0] != "":
+			# If one of the evolutions is now missing, cannot purchase item
+			if len(GameTools.get_mutliple_dicts_by_keyval(GameData.PlayerInventory["Weapons"], "Id", evolutions[0])) == 0:
+				required_tomes = false
+	
+	item_disabled_overlay.visible = (!enough_essence or !required_tomes) or (ItemPurchased)
+	disabled = (!enough_essence or !required_tomes) or (ItemPurchased)
+	item_purchased_tick.visible = (ItemPurchased)
 
 func _mouse_entered() -> void:
 	shop_reference.item_hover(self, true)
@@ -105,4 +117,8 @@ func _mouse_exited() -> void:
 	(item_title.material as ShaderMaterial).set_shader_parameter("shine_progress", 0.0)
 
 func item_pressed() -> void:
-	pass
+	GameData.Essence -= ItemCost
+	ItemPurchased = true
+	update_affordability()
+	
+	shop_reference.cauldron_item_purchased(ShopData, ItemData)

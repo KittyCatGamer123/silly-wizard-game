@@ -20,6 +20,10 @@ func _ready() -> void:
 func roll_shop_content() -> void:
 	cauldron_items = []
 	
+	# Always allow a Tome after first level
+	if GameData.LEVEL == 1:
+		cauldron_items.append(generate_shop_item(ShopItem.ShopIds.Tome))
+	
 	# Loop for no duplicates
 	# If we just can't get a good roll, limit options
 	for try in range(0,15):
@@ -33,27 +37,29 @@ func roll_shop_content() -> void:
 	cauldron_items.sort_custom(func(a,b): return int(a["Type"]) < int(b["Type"]))
 	shop_interface_reference.set_shop_items(cauldron_items)
 
-func generate_shop_item() -> Dictionary:
+func generate_shop_item(item_type_override: ShopItem.ShopIds = -1) -> Dictionary:
 	# Template
 	var shop_item = {
 		"Type": ShopItem.ShopIds.Engraving,
 		"ItemId": ""
 	}
 	
-	var item_type: ShopItem.ShopIds = get_weighted_item_type()
-	shop_item["Type"] = item_type
+	if item_type_override == -1:
+		var item_type: ShopItem.ShopIds = get_weighted_item_type()
+		shop_item["Type"] = item_type
+	else:
+		shop_item["Type"] = item_type_override
 	
 	if shop_item["Type"] == ShopItem.ShopIds.Tome:
-		# 60% Evolution, 40% Base if possible
+		# 80% Evolution if possible, 20% Basic
 		var evolution_options = find_evolution_options()
 		var luck_roll: int = randi_range(1,10)
 		
-		if (!evolution_options.is_empty()) and (luck_roll <= 6):
+		if (!evolution_options.is_empty()) and (luck_roll <= 8):
 			shop_item["ItemId"] = evolution_options.pick_random()
 		else:
-			var base_tomes = GameTools.get_mutliple_dicts_by_keyval(GameData.WeaponData, "CraftRequires", "basic")
-			base_tomes.erase(GameTools.get_dict_by_keyval(GameData.WeaponData, "Id", "basic"))
-			shop_item["ItemId"] = base_tomes.pick_random()["Id"]
+			var base_tome = GameTools.get_dict_by_keyval(GameData.WeaponData, "Id", "basic")
+			shop_item["ItemId"] = base_tome["Id"]
 		
 	elif shop_item["Type"] == ShopItem.ShopIds.Engraving:
 		shop_item["ItemId"] = GameData.EngravingData.pick_random()["Id"]
@@ -82,7 +88,6 @@ func get_weighted_item_type() -> ShopItem.ShopIds:
 
 ## Searches through Player Inventory to see if there are any evolutions available.
 ## Returns a list of Tome IDs for Evolutions
-## Always skips the base tomes (ones that require "Basic")
 func find_evolution_options() -> Array:
 	var available_evolutions = []
 	var owned_tomes = []
@@ -93,7 +98,7 @@ func find_evolution_options() -> Array:
 	for tome in GameData.WeaponData:
 		var requirements: PackedStringArray = tome["CraftRequires"].split("+")
 		var can_evolve: bool = true
-		if len(requirements) < 2: continue
+		if len(requirements) < 1: continue
 		
 		# Check whether the player owns every required tome.
 		for required_tome in requirements:

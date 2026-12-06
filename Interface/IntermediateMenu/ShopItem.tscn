@@ -44,6 +44,16 @@ font_size = 14
 shadow_size = 2
 shadow_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_0qf0p"]
+font = ExtResource("4_l5png")
+font_size = 40
+font_color = Color(0, 1, 0.48333335, 1)
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 0.3137255)
+shadow_offset = Vector2(2, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_7gpe6"]
 font = ExtResource("4_l5png")
 font_size = 20
@@ -143,7 +153,6 @@ layout_mode = 2
 mouse_filter = 1
 
 [node name="DisabledOverlay" type="NinePatchRect" parent="." unique_id=173769670]
-visible = false
 self_modulate = Color(0, 0, 0, 0.49411765)
 layout_mode = 1
 anchors_preset = 15
@@ -157,6 +166,17 @@ patch_margin_left = 15
 patch_margin_top = 15
 patch_margin_right = 15
 patch_margin_bottom = 15
+
+[node name="Tick" type="Label" parent="DisabledOverlay" unique_id=498530311]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 17.0
+offset_right = 69.0
+offset_bottom = 77.0
+text = "✓"
+label_settings = SubResource("LabelSettings_0qf0p")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="EssenceContainer" type="HBoxContainer" parent="." unique_id=1282580291]
 layout_mode = 1

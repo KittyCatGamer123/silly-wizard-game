@@ -20,6 +20,7 @@ var LEVEL = 1
 ## The current Weapon, Engraving, and equipped Accessory data that the Player
 ## is using. Data is calculated when Inventory or Hotbar data is changed.
 ## Accessed at the start of Floors to avoid multiple nested referencing to other data.
+var CurrentLoadoutIndex: int = 0
 var CurrentPlayerLoadout: Dictionary = {
 	"Weapon": {},
 	"Accessories": []
@@ -35,7 +36,7 @@ var PlayerInventory: Dictionary = {
 enum Debuffs { Weakened, OnFire  }
 
 const EssenceScene = preload("res://Entities/Essence/Essence.tscn")
-var Essence = 1000
+var Essence = 500
 
 ## Easter Egg in which player gains 5 Essence for making a dummy fully rotate
 ## Only once per run.
@@ -53,7 +54,7 @@ func reset_player_data() -> void:
 	
 	var base_tome = get_base_weapon_itemtype("basic")
 	#var base_tome = get_base_weapon_itemtype("tesla")
-	#base_tome["Engraving"] = get_base_engrave_itemtype("overcharged")
+	base_tome["Engraving"] = get_base_engrave_itemtype("homing")
 	
 	PlayerInventory = {
 		"Weapons": [base_tome],
@@ -69,10 +70,14 @@ func reset_player_data() -> void:
 	}
 	
 	#DEV_dummy_inventory_items()
+	set_loadout_weapon(0)
 
 func DEV_dummy_inventory_items() -> void:
 	for i in range(0,6):
-		PlayerInventory["Weapons"].append(WeaponData.pick_random())
+		var weapon = get_base_weapon_itemtype(WeaponData.pick_random()["Id"])
+		var engrav = get_base_engrave_itemtype(EngravingData.pick_random()["Id"])
+		weapon["Engraving"] = engrav
+		PlayerInventory["Weapons"].append(weapon)
 
 func get_weapon_title(weapon_data: Dictionary) -> String:
 	var weapon_name: String = weapon_data["Name"] + " Tome"
@@ -96,22 +101,29 @@ func _get_item_sprite(parent_folder: String, item_id: String) -> Texture2D:
 	else:
 		return load(parent_folder + "_fallback.png")
 
-## Will swap out the CurrentPlayerLoadout's weapon with a weapon in the PlayerInventory.
-func swap_loadout_weapon(updated_weapon_index: int) -> void:
+## Will set the CurrentPlayerLoadout's data to the index of the PlayerInventory as a copy
+func set_loadout_weapon(updated_weapon_index: int) -> void:
 	if updated_weapon_index >= len(PlayerInventory["Weapons"]):
 		print("Unable to swap Weapon at index ", updated_weapon_index)
 		return
 	
-	var weapon_buffer: Dictionary = PlayerInventory["Weapons"][updated_weapon_index].duplicate(true)
-	var loadout_buffer: Dictionary = CurrentPlayerLoadout.duplicate(true)
-	
-	# Item in Slot X <-> Current Weapon
-	PlayerInventory["Weapons"][updated_weapon_index] = loadout_buffer
+	CurrentLoadoutIndex = updated_weapon_index
+	var weapon_buffer: Dictionary = PlayerInventory["Weapons"][CurrentLoadoutIndex].duplicate(true)
 	CurrentPlayerLoadout["Weapon"] = weapon_buffer
+
+func remove_inventory_weapon(weapon_index: int) -> void:
+	PlayerInventory["Weapons"].remove_at(weapon_index)
+	if weapon_index <= CurrentLoadoutIndex:
+		CurrentLoadoutIndex -= 1
 
 func get_merged_tomes(tome1: Dictionary, tome2: Dictionary) -> Dictionary:
 	var id_combination: String = tome1["Id"] + "+" + tome2["Id"]
 	var tome_combination = GameTools.get_dict_by_keyval(WeaponData, "CraftRequires", id_combination)
+	
+	if !tome1["Engraving"].is_empty():
+		tome_combination["Engraving"] = tome1["Engraving"]
+	elif !tome2["Engraving"].is_empty():
+		tome_combination["Engraving"] = tome2["Engraving"]
 	
 	# TODO: Expand with Level Multipliers
 	# Need to plan how we combine levels together

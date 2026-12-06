@@ -29,7 +29,7 @@ func value_to_roman_numeral(value: int) -> String:
 			value -= RomanNumerals[key]
 	return result
 
-func get_dict_by_keyval(iterable: Array[Dictionary], key: String, val: Variant) -> Dictionary:
+func get_dict_by_keyval(iterable: Array, key: String, val: Variant) -> Dictionary:
 	for it in iterable:
 		if key in it.keys():
 			if it[key] == val:
