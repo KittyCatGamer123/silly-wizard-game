@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://rgvd3jygmtcg" path="res://Levels/LevelScenes/Intermediate.gd" id="1_2rps2"]
 [ext_resource type="PackedScene" uid="uid://cqeuvma5kcfki" path="res://Interface/GameUserInterface.tscn" id="1_qio64"]
 [ext_resource type="TileSet" uid="uid://8uc0glxwn7q" path="res://Levels/Tiles/LevelTilemap.tres" id="3_kphni"]
-[ext_resource type="FontFile" uid="uid://bcrta3hfgkhp2" path="res://Resources/YoungSerif-Regular.ttf" id="3_sb0lb"]
 [ext_resource type="PackedScene" uid="uid://jmdqo7mkkwrd" path="res://Levels/Components/Torch.tscn" id="4_4aj4g"]
 [ext_resource type="PackedScene" uid="uid://bpsdox1frmxgg" path="res://Levels/Components/EntryDoor.tscn" id="4_vjgv5"]
 [ext_resource type="PackedScene" uid="uid://bl3ctoieccwys" path="res://Levels/Components/ExitDoor.tscn" id="5_sswdo"]
@@ -12,43 +11,6 @@
 [ext_resource type="Texture2D" uid="uid://bq5yxo1diri5b" path="res://Levels/Components/Cauldron.png" id="8_sb0lb"]
 [ext_resource type="Texture2D" uid="uid://bs5ganbyvgfw7" path="res://Levels/Components/Anvil.png" id="9_snvt1"]
 [ext_resource type="PackedScene" uid="uid://cnkdcugkgl487" path="res://Levels/Components/TrainingDummy.tscn" id="11_8471r"]
-
-[sub_resource type="Theme" id="Theme_snvt1"]
-default_font = ExtResource("3_sb0lb")
-default_font_size = 24
-RichTextLabel/colors/default_color = Color(0.98234254, 0.9823423, 0.9823424, 1)
-RichTextLabel/colors/font_outline_color = Color(0, 0, 0, 1)
-RichTextLabel/colors/font_selected_color = Color(0, 0, 0, 1)
-RichTextLabel/colors/font_shadow_color = Color(0.1, 0, 0, 1)
-RichTextLabel/colors/selection_color = Color(0, 0, 0, 1)
-RichTextLabel/colors/table_border = Color(0, 0, 0, 1)
-RichTextLabel/colors/table_even_row_bg = Color(0, 0, 0, 1)
-RichTextLabel/colors/table_odd_row_bg = Color(0, 0, 0, 1)
-RichTextLabel/constants/line_separation = 0
-RichTextLabel/constants/outline_size = 0
-RichTextLabel/constants/paragraph_separation = 0
-RichTextLabel/constants/shadow_offset_x = 4
-RichTextLabel/constants/shadow_offset_y = 3
-RichTextLabel/constants/shadow_outline_size = 3
-RichTextLabel/constants/strikethrough_alpha = 0
-RichTextLabel/constants/table_h_separation = 0
-RichTextLabel/constants/table_v_separation = 0
-RichTextLabel/constants/text_highlight_h_padding = 0
-RichTextLabel/constants/text_highlight_v_padding = 0
-RichTextLabel/constants/underline_alpha = 0
-RichTextLabel/font_sizes/bold_font_size = 24
-RichTextLabel/font_sizes/bold_italics_font_size = 24
-RichTextLabel/font_sizes/italics_font_size = 24
-RichTextLabel/font_sizes/mono_font_size = 24
-RichTextLabel/font_sizes/normal_font_size = 24
-RichTextLabel/fonts/bold_font = ExtResource("3_sb0lb")
-RichTextLabel/fonts/bold_italics_font = ExtResource("3_sb0lb")
-RichTextLabel/fonts/italics_font = ExtResource("3_sb0lb")
-RichTextLabel/fonts/mono_font = ExtResource("3_sb0lb")
-RichTextLabel/fonts/normal_font = ExtResource("3_sb0lb")
-RichTextLabel/icons/horizontal_rule = null
-RichTextLabel/styles/focus = null
-RichTextLabel/styles/normal = null
 
 [sub_resource type="Gradient" id="Gradient_fixgh"]
 offsets = PackedFloat32Array(0, 0.87349397)
@@ -185,42 +147,6 @@ entry_door = NodePath("EntryDoor")
 visible = false
 game_reference = NodePath("..")
 player_reference = NodePath("../Player")
-
-[node name="UseCauldron" type="RichTextLabel" parent="GameUI" unique_id=1021907410]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -531.0
-offset_top = -71.0
-offset_right = 531.0
-offset_bottom = -36.0
-grow_horizontal = 2
-grow_vertical = 0
-theme = SubResource("Theme_snvt1")
-bbcode_enabled = true
-text = "Press [color=yellow][E][/color] to use the [color=5ec7ff]Cauldron[/color]"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="UseAnvil" type="RichTextLabel" parent="GameUI" unique_id=1354408828]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -531.0
-offset_top = -71.0
-offset_right = 531.0
-offset_bottom = -36.0
-grow_horizontal = 2
-grow_vertical = 0
-theme = SubResource("Theme_snvt1")
-bbcode_enabled = true
-text = "Press [color=yellow][E][/color] to use the [color=dc5eff]Anvil[/color]"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=848426943]
 color = Color(0.021087175, 0.024614584, 0.076047905, 1)

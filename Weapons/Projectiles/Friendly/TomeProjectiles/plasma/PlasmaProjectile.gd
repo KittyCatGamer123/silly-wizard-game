@@ -1,7 +1,7 @@
 extends FireballProjectile
 class_name PlasmaProjectile
 
-var lightning_material: ShaderMaterial = load("res://Resources/lightning_shader.tres")
+var lightning_material: ShaderMaterial = preload("res://Resources/lightning_shader.tres")
 
 func onEnemyHit(enemy_entity: Enemy) -> void:
 	chargeHit(enemy_entity)

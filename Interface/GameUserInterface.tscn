@@ -12,6 +12,12 @@
 [ext_resource type="Texture2D" uid="uid://cw33j61b4iw0m" path="res://Weapons/Accessories/acc_none.png" id="9_63o1w"]
 [ext_resource type="Shader" uid="uid://do6hhl31g8ohl" path="res://Resources/text_glint.gdshader" id="10_nq6uu"]
 [ext_resource type="Shader" uid="uid://cradsv22svkdj" path="res://Resources/death_fire.gdshader" id="11_ajgvb"]
+[ext_resource type="Script" uid="uid://ci6iwpvgt737r" path="res://Interface/ShopInterface.gd" id="11_l4lje"]
+[ext_resource type="Texture2D" uid="uid://bb4pxdmcc20jf" path="res://Entities/particle.png" id="11_wg08c"]
+[ext_resource type="PackedScene" uid="uid://ho3xln10nmyu" path="res://Interface/IntermediateMenu/ShopItem.tscn" id="12_jg086"]
+[ext_resource type="Texture2D" uid="uid://byi56jsd6nyxt" path="res://Interface/InterfaceAssets/speechbubble_body.png" id="13_e75oj"]
+[ext_resource type="Texture2D" uid="uid://r137ri2m5teq" path="res://Interface/InterfaceAssets/speechbubble_pointer.png" id="14_eg6o4"]
+[ext_resource type="Theme" uid="uid://b4xqwaperen8d" path="res://Interface/IntermediateMenu/ShopItemTheme.tres" id="16_xk1xd"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0axsw"]
 font = ExtResource("1_0v5g6")
@@ -85,6 +91,7 @@ corner_radius_bottom_left = 6
 corner_detail = 6
 
 [sub_resource type="LabelSettings" id="LabelSettings_m7fhr"]
+line_spacing = -6.0
 font = ExtResource("1_0v5g6")
 font_size = 18
 font_color = Color(0.37, 0.643, 1, 1)
@@ -150,6 +157,243 @@ font = ExtResource("1_0v5g6")
 font_size = 17
 shadow_size = 2
 shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Theme" id="Theme_7pfls"]
+default_font = ExtResource("1_0v5g6")
+default_font_size = 24
+RichTextLabel/colors/default_color = Color(0.98234254, 0.9823423, 0.9823424, 1)
+RichTextLabel/colors/font_outline_color = Color(0, 0, 0, 1)
+RichTextLabel/colors/font_selected_color = Color(0, 0, 0, 1)
+RichTextLabel/colors/font_shadow_color = Color(0.1, 0, 0, 1)
+RichTextLabel/colors/selection_color = Color(0, 0, 0, 1)
+RichTextLabel/colors/table_border = Color(0, 0, 0, 1)
+RichTextLabel/colors/table_even_row_bg = Color(0, 0, 0, 1)
+RichTextLabel/colors/table_odd_row_bg = Color(0, 0, 0, 1)
+RichTextLabel/constants/line_separation = 0
+RichTextLabel/constants/outline_size = 0
+RichTextLabel/constants/paragraph_separation = 0
+RichTextLabel/constants/shadow_offset_x = 4
+RichTextLabel/constants/shadow_offset_y = 3
+RichTextLabel/constants/shadow_outline_size = 3
+RichTextLabel/constants/strikethrough_alpha = 0
+RichTextLabel/constants/table_h_separation = 0
+RichTextLabel/constants/table_v_separation = 0
+RichTextLabel/constants/text_highlight_h_padding = 0
+RichTextLabel/constants/text_highlight_v_padding = 0
+RichTextLabel/constants/underline_alpha = 0
+RichTextLabel/font_sizes/bold_font_size = 24
+RichTextLabel/font_sizes/bold_italics_font_size = 24
+RichTextLabel/font_sizes/italics_font_size = 24
+RichTextLabel/font_sizes/mono_font_size = 24
+RichTextLabel/font_sizes/normal_font_size = 24
+RichTextLabel/fonts/bold_font = ExtResource("1_0v5g6")
+RichTextLabel/fonts/bold_italics_font = ExtResource("1_0v5g6")
+RichTextLabel/fonts/italics_font = ExtResource("1_0v5g6")
+RichTextLabel/fonts/mono_font = ExtResource("1_0v5g6")
+RichTextLabel/fonts/normal_font = ExtResource("1_0v5g6")
+RichTextLabel/icons/horizontal_rule = null
+RichTextLabel/styles/focus = null
+RichTextLabel/styles/normal = null
+
+[sub_resource type="Gradient" id="Gradient_wg08c"]
+colors = PackedColorArray(0, 0.4333334, 1, 0.16862746, 0, 0.4333334, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wg08c"]
+gradient = SubResource("Gradient_wg08c")
+fill_from = Vector2(0.5521739, 1)
+fill_to = Vector2(0.5608696, 0)
+
+[sub_resource type="Gradient" id="Gradient_jg086"]
+offsets = PackedFloat32Array(0, 0.0882353, 0.7941176, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1yj8h"]
+gradient = SubResource("Gradient_jg086")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_e75oj"]
+lifetime_randomness = 0.2
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(600, 93, 1)
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+angular_velocity_min = -50.000015
+angular_velocity_max = 49.99998
+gravity = Vector3(0, -10, 0)
+scale_min = 2.0
+scale_max = 5.0
+color = Color(0, 1, 1, 1)
+color_ramp = SubResource("GradientTexture1D_1yj8h")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = 0.119999975
+turbulence_noise_scale = 10.0
+turbulence_noise_speed_random = 0.1
+turbulence_influence_min = 0.0
+turbulence_influence_max = 0.0
+turbulence_initial_displacement_min = 1.490116e-06
+turbulence_initial_displacement_max = 1.0000015
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7pfls"]
+shader = ExtResource("4_jg086")
+shader_parameter/first_color = Color(0.1924, 0.40534002, 0.52, 0.7882353)
+shader_parameter/second_color = Color(0.065, 0, 0.26, 0.627451)
+shader_parameter/position = 0.0
+shader_parameter/size = 2.0
+shader_parameter/angle = 329.3410156436975
+
+[sub_resource type="LabelSettings" id="LabelSettings_1ay4j"]
+font = ExtResource("1_0v5g6")
+font_size = 35
+font_color = Color(1, 0.7975, 0.19, 1)
+shadow_size = 3
+shadow_color = Color(0.1, 0, 0, 1)
+shadow_offset = Vector2(4, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7pfls"]
+paragraph_spacing = -9.0
+font = ExtResource("1_0v5g6")
+font_size = 15
+font_color = Color(1, 1, 1, 0.7647059)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_eg6o4"]
+font = ExtResource("1_0v5g6")
+font_size = 23
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_l4lje"]
+font = ExtResource("1_0v5g6")
+font_size = 13
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xk1xd"]
+font = ExtResource("1_0v5g6")
+font_size = 15
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_63o1w"]
+font = ExtResource("1_0v5g6")
+font_size = 13
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_nq6uu"]
+font = ExtResource("1_0v5g6")
+font_size = 13
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xk1xd"]
+resource_local_to_scene = true
+shader = ExtResource("10_nq6uu")
+shader_parameter/shine_color = Color(1, 0.886, 0.64, 1)
+shader_parameter/shine_progress = 0.0
+shader_parameter/shine_size = 0.499999988824
+shader_parameter/shine_angle = 45.0
+shader_parameter/text_size = Vector2(100, 100)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ajgvb"]
+font = ExtResource("1_0v5g6")
+font_size = 20
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_xk1xd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BackGrad:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0.78431374)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Menu:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_63o1w"]
+resource_name = "display"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BackGrad:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.16666667, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.36666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0.78431374)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Menu:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.3, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.1, 1.1), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_nq6uu"]
+resource_name = "reset"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ajgvb"]
+_data = {
+&"RESET": SubResource("Animation_xk1xd"),
+&"display": SubResource("Animation_63o1w"),
+&"reset": SubResource("Animation_nq6uu")
+}
 
 [sub_resource type="Gradient" id="Gradient_vkh1j"]
 offsets = PackedFloat32Array(0, 0.15, 0.85, 1)
@@ -453,6 +697,7 @@ value = 200.0
 show_percentage = false
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="StatusUi" unique_id=1501413745]
+z_index = 1
 layout_mode = 2
 theme_override_constants/separation = 10
 
@@ -465,9 +710,11 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Label" type="Label" parent="StatusUi/HBoxContainer3" unique_id=602791399]
+custom_minimum_size = Vector2(225, 0)
 layout_mode = 2
-text = "0 Essence"
+text = "10,000 Essence"
 label_settings = SubResource("LabelSettings_m7fhr")
+autowrap_mode = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="StatusUi/HBoxContainer3" unique_id=513350254]
 libraries/ = SubResource("AnimationLibrary_wg08c")
@@ -569,6 +816,7 @@ max_value = 1.0
 show_percentage = false
 
 [node name="WeaponSlot" type="TextureRect" parent="SlotsUi" unique_id=385945740]
+z_index = 1
 material = SubResource("ShaderMaterial_rcggt")
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
@@ -697,6 +945,7 @@ stretch_mode = 5
 
 [node name="WeaponName" type="Label" parent="." unique_id=850199383]
 modulate = Color(0.80049086, 0.80049074, 0.80049074, 1)
+z_index = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -709,12 +958,449 @@ text = "Seeking Drowned Tome"
 label_settings = SubResource("LabelSettings_fpnu5")
 vertical_alignment = 1
 
-[node name="FloorDetails" type="ColorRect" parent="." unique_id=629792491]
+[node name="IntermediateInterface" type="Control" parent="." unique_id=119158629]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("11_l4lje")
+
+[node name="UseCauldron" type="RichTextLabel" parent="IntermediateInterface" unique_id=1135208868]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -531.0
+offset_top = -71.0
+offset_right = 531.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_7pfls")
+bbcode_enabled = true
+text = "Press [color=yellow][E][/color] to use the [color=5ec7ff]Cauldron[/color]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UseAnvil" type="RichTextLabel" parent="IntermediateInterface" unique_id=786559365]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -531.0
+offset_top = -71.0
+offset_right = 531.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_7pfls")
+bbcode_enabled = true
+text = "Press [color=yellow][E][/color] to use the [color=dc5eff]Anvil[/color]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CauldronInterface" type="ColorRect" parent="IntermediateInterface" unique_id=330531457]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.78431374)
+
+[node name="BackGrad" type="TextureRect" parent="IntermediateInterface/CauldronInterface" unique_id=1514140248]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 483.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_wg08c")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="IntermediateInterface/CauldronInterface/BackGrad" unique_id=596434391]
+position = Vector2(600, 229)
+amount = 30
+texture = ExtResource("11_wg08c")
+lifetime = 3.0
+preprocess = 0.5
+process_material = SubResource("ParticleProcessMaterial_e75oj")
+
+[node name="Menu" type="NinePatchRect" parent="IntermediateInterface/CauldronInterface" unique_id=909818728]
+material = SubResource("ShaderMaterial_7pfls")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -315.0
+offset_top = -319.0
+offset_right = 219.0
+offset_bottom = 319.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("5_e75oj")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="TitleContainer" type="VBoxContainer" parent="IntermediateInterface/CauldronInterface/Menu" unique_id=1520789918]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 18.0
+offset_right = -5.0
+offset_bottom = -547.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 1
+
+[node name="Title" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/TitleContainer" unique_id=507975380]
+layout_mode = 2
+text = "Cauldron"
+label_settings = SubResource("LabelSettings_1ay4j")
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/TitleContainer" unique_id=93282228]
+layout_mode = 2
+text = "Use collected Essence to craft new items to improve your run!"
+label_settings = SubResource("LabelSettings_7pfls")
+horizontal_alignment = 1
+
+[node name="CauldronOptions" type="VBoxContainer" parent="IntermediateInterface/CauldronInterface/Menu" unique_id=466764979]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = 111.0
+offset_right = -28.0
+offset_bottom = -95.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Option1" parent="IntermediateInterface/CauldronInterface/Menu/CauldronOptions" unique_id=1641872972 instance=ExtResource("12_jg086")]
+layout_mode = 2
+toggle_mode = true
+
+[node name="Option2" parent="IntermediateInterface/CauldronInterface/Menu/CauldronOptions" unique_id=1628001405 instance=ExtResource("12_jg086")]
+layout_mode = 2
+
+[node name="Option3" parent="IntermediateInterface/CauldronInterface/Menu/CauldronOptions" unique_id=644265364 instance=ExtResource("12_jg086")]
+layout_mode = 2
+
+[node name="Bubble" type="NinePatchRect" parent="IntermediateInterface/CauldronInterface/Menu" unique_id=467007039]
+visible = false
+self_modulate = Color(0.65834004, 0.6583399, 0.6583399, 1)
+layout_mode = 0
+offset_left = 554.0
+offset_top = 121.0
+offset_right = 799.0
+offset_bottom = 334.0
+texture = ExtResource("13_e75oj")
+patch_margin_left = 7
+patch_margin_top = 5
+patch_margin_right = 12
+patch_margin_bottom = 6
+
+[node name="Pointer" type="TextureRect" parent="IntermediateInterface/CauldronInterface/Menu/Bubble" unique_id=821694469]
+self_modulate = Color(0.65834004, 0.6583399, 0.6583399, 1)
+layout_mode = 0
+offset_left = -24.88916
+offset_top = 35.11087
+offset_right = 7.2732697
+offset_bottom = 80.72673
+rotation = -1.5707964
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("14_eg6o4")
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble" unique_id=1964387871]
+layout_mode = 1
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 255.0
+offset_bottom = 51.0
+text = "Tesla Tome"
+label_settings = SubResource("LabelSettings_eg6o4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="IntermediateInterface/CauldronInterface/Menu/Bubble" unique_id=1015072233]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 46.0
+offset_right = -16.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -2
+
+[node name="Stat" type="HBoxContainer" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer" unique_id=997236981]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat" unique_id=346548238]
+self_modulate = Color(1, 0.79607844, 0.1882353, 1)
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "Attack"
+label_settings = SubResource("LabelSettings_l4lje")
+
+[node name="value1" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat" unique_id=185020724]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "3"
+label_settings = SubResource("LabelSettings_xk1xd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="mid" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat" unique_id=662901330]
+self_modulate = Color(0, 1, 0.099999905, 1)
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = ">>"
+label_settings = SubResource("LabelSettings_xk1xd")
+horizontal_alignment = 1
+
+[node name="value2" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat" unique_id=1139998922]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "5"
+label_settings = SubResource("LabelSettings_xk1xd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stat2" type="HBoxContainer" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer" unique_id=970695441]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat2" unique_id=371793027]
+self_modulate = Color(1, 0.79607844, 0.1882353, 1)
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "Knockback"
+label_settings = SubResource("LabelSettings_63o1w")
+
+[node name="value1" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat2" unique_id=2018754351]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "150"
+label_settings = SubResource("LabelSettings_xk1xd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="mid" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat2" unique_id=1275370324]
+self_modulate = Color(0, 1, 0.099999905, 1)
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = ">>"
+label_settings = SubResource("LabelSettings_xk1xd")
+horizontal_alignment = 1
+
+[node name="value2" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat2" unique_id=403374594]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "200"
+label_settings = SubResource("LabelSettings_xk1xd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stat3" type="HBoxContainer" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer" unique_id=1155189502]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat3" unique_id=1708445913]
+self_modulate = Color(1, 0.79607844, 0.1882353, 1)
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "Use Time"
+label_settings = SubResource("LabelSettings_l4lje")
+
+[node name="value1" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat3" unique_id=280184618]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "0.75"
+label_settings = SubResource("LabelSettings_xk1xd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="mid" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat3" unique_id=1764942065]
+self_modulate = Color(0, 1, 0.099999905, 1)
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = ">>"
+label_settings = SubResource("LabelSettings_xk1xd")
+horizontal_alignment = 1
+
+[node name="value2" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat3" unique_id=407731273]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "0.65"
+label_settings = SubResource("LabelSettings_xk1xd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stat5" type="HBoxContainer" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer" unique_id=896419491]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat5" unique_id=690192120]
+self_modulate = Color(1, 0.79607844, 0.1882353, 1)
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "Lifetime"
+label_settings = SubResource("LabelSettings_l4lje")
+
+[node name="value1" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat5" unique_id=242995168]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "1.5"
+label_settings = SubResource("LabelSettings_xk1xd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="mid" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat5" unique_id=290835476]
+self_modulate = Color(1, 0, 0, 1)
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = ">>"
+label_settings = SubResource("LabelSettings_xk1xd")
+horizontal_alignment = 1
+
+[node name="value2" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat5" unique_id=963559852]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "1"
+label_settings = SubResource("LabelSettings_xk1xd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stat6" type="HBoxContainer" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer" unique_id=290409070]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat6" unique_id=759878987]
+self_modulate = Color(1, 0.79607844, 0.1882353, 1)
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "Speed"
+label_settings = SubResource("LabelSettings_nq6uu")
+
+[node name="value1" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat6" unique_id=576240722]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "400"
+label_settings = SubResource("LabelSettings_xk1xd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="mid" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat6" unique_id=923245112]
+self_modulate = Color(0, 1, 0.099999905, 1)
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = ">>"
+label_settings = SubResource("LabelSettings_xk1xd")
+horizontal_alignment = 1
+
+[node name="value2" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat6" unique_id=272594042]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "600"
+label_settings = SubResource("LabelSettings_xk1xd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stat4" type="HBoxContainer" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer" unique_id=408713696]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat4" unique_id=137270423]
+self_modulate = Color(0.8016667, 0.3, 1, 1)
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "Mana"
+label_settings = SubResource("LabelSettings_nq6uu")
+
+[node name="value1" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat4" unique_id=1883068291]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "15"
+label_settings = SubResource("LabelSettings_xk1xd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="mid" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat4" unique_id=1654776073]
+self_modulate = Color(1, 0, 0, 1)
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = ">>"
+label_settings = SubResource("LabelSettings_xk1xd")
+horizontal_alignment = 1
+
+[node name="value2" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Bubble/VBoxContainer/Stat4" unique_id=43931066]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "20"
+label_settings = SubResource("LabelSettings_xk1xd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Done" type="Button" parent="IntermediateInterface/CauldronInterface/Menu" unique_id=811471719]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -142.0
+offset_top = -79.0
+offset_right = 142.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("16_xk1xd")
+
+[node name="Title" type="Label" parent="IntermediateInterface/CauldronInterface/Menu/Done" unique_id=34560177]
+material = SubResource("ShaderMaterial_xk1xd")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+text = "Close"
+label_settings = SubResource("LabelSettings_ajgvb")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="IntermediateInterface/CauldronInterface" unique_id=1289906745]
+libraries/ = SubResource("AnimationLibrary_ajgvb")
+
+[node name="FloorDetails" type="ColorRect" parent="." unique_id=629792491]
+z_index = 5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 color = Color(0, 0, 0, 0.5882353)
 
 [node name="TextBg" type="TextureRect" parent="FloorDetails" unique_id=1310952045]
@@ -726,6 +1412,7 @@ offset_top = 229.0
 offset_bottom = -357.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = SubResource("GradientTexture2D_am13a")
 
 [node name="FloorTitle" type="Label" parent="FloorDetails/TextBg" unique_id=267580034]
@@ -745,18 +1432,25 @@ vertical_alignment = 1
 libraries/ = SubResource("AnimationLibrary_tbj8u")
 
 [node name="HurtOverlay" type="TextureRect" parent="." unique_id=1659104279]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = SubResource("GradientTexture2D_b6usf")
 
 [node name="LevelTransitionOverlay" type="ColorRect" parent="." unique_id=661213477]
+visible = false
+z_index = 4
 material = SubResource("ShaderMaterial_fpnu5")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="IntermediateInterface/CauldronInterface/Menu/Done" to="IntermediateInterface" method="close_cauldron"]

@@ -28,6 +28,11 @@ var hurt_overlay_tween: Tween = null
 @onready var engrave_icon: TextureRect = $SlotsUi/WeaponSlot/WeaponIcon/EngravingIcon
 @onready var weapon_title: Label = $WeaponName
 
+# Intermediate Section
+@onready var intermediate_ui: ShopInterface = $IntermediateInterface
+@onready var tooltip_use_cauld: RichTextLabel = $IntermediateInterface/UseCauldron
+@onready var tooltip_use_anvil: RichTextLabel = $IntermediateInterface/UseAnvil
+
 func _ready() -> void:
 	_debug_missing_references()
 	reset_interface()
@@ -36,6 +41,10 @@ func reset_interface() -> void:
 	level_trans_overlay.material.set_shader_parameter("progress", 0.0)
 	level_trans_overlay.visible = true
 	level_title_animat.play("reset")
+	
+	tooltip_use_cauld.self_modulate = Color(1,1,1,0)
+	tooltip_use_anvil.self_modulate = Color(1,1,1,0)
+	intermediate_ui.visible = (game_reference.LEVEL_ID == -1)
 	
 	hurt_overlay.self_modulate = Color("FFF0")
 	hurt_overlay.visible = true

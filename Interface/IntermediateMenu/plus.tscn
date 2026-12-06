@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c7fdknny3doq1"]
+
+[ext_resource type="FontFile" uid="uid://bcrta3hfgkhp2" path="res://Resources/YoungSerif-Regular.ttf" id="1_x1ily"]
+[ext_resource type="Script" uid="uid://b3iavj4rpg43o" path="res://Interface/IntermediateMenu/PlusIcon.gd" id="2_8g4fq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_l5png"]
+line_spacing = -7.0
+font = ExtResource("1_x1ily")
+font_size = 14
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="Plus" type="Label" unique_id=1840249978]
+text = "+"
+label_settings = SubResource("LabelSettings_l5png")
+script = ExtResource("2_8g4fq")

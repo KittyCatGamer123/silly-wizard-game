@@ -596,7 +596,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="BuyMenu" type="ColorRect" parent="CanvasLayer" unique_id=763895784]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

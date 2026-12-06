@@ -36,5 +36,13 @@ func get_dict_by_keyval(iterable: Array[Dictionary], key: String, val: Variant) 
 				return it
 	return {}
 
+func get_mutliple_dicts_by_keyval(iterable: Array, key: String, val: Variant) -> Array:
+	var result = []
+	for it in iterable:
+		if key in it.keys():
+			if it[key] == val:
+				result.append(it)
+	return result
+
 func round_to_dec(num, digit):
 	return round(num * pow(10.0, digit)) / pow(10.0, digit)

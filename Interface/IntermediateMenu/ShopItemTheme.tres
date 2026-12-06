@@ -1,0 +1,58 @@
+[gd_resource type="Theme" format=3 uid="uid://b4xqwaperen8d"]
+
+[ext_resource type="Texture2D" uid="uid://bmuwkbpd5jm3l" path="res://Interface/InterfaceAssets/panel_ui.png" id="1_8f4ds"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wg08c"]
+load_path = "res://.godot/imported/panel_ui.png-4fc012ed1a2f6b71b11aafbd04b0930a.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e75oj"]
+texture = SubResource("CompressedTexture2D_wg08c")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jg086"]
+texture = ExtResource("1_8f4ds")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+modulate_color = Color(1.353256, 1.353256, 1.353256, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6te4v"]
+load_path = "res://.godot/imported/panel_ui.png-4fc012ed1a2f6b71b11aafbd04b0930a.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c8jlw"]
+texture = SubResource("CompressedTexture2D_6te4v")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+modulate_color = Color(0.75, 0.75, 0.75, 1)
+
+[resource]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_disabled_color = Color(0, 0, 0, 1)
+Button/colors/font_focus_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0, 0, 0, 1)
+Button/colors/icon_disabled_color = Color(0, 0, 0, 1)
+Button/colors/icon_focus_color = Color(0, 0, 0, 1)
+Button/colors/icon_hover_color = Color(0, 0, 0, 1)
+Button/colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+Button/colors/icon_normal_color = Color(0, 0, 0, 1)
+Button/colors/icon_pressed_color = Color(0, 0, 0, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/h_separation = 0
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 0
+Button/font_sizes/font_size = 16
+Button/fonts/font = null
+Button/styles/disabled = SubResource("StyleBoxTexture_e75oj")
+Button/styles/focus = null
+Button/styles/hover = SubResource("StyleBoxTexture_jg086")
+Button/styles/normal = SubResource("StyleBoxTexture_e75oj")
+Button/styles/pressed = SubResource("StyleBoxTexture_c8jlw")

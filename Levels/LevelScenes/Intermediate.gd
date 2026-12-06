@@ -1,30 +1,129 @@
 extends MainGame
 class_name Intermediate
 
-@onready var tooltip_use_cauld: RichTextLabel = $GameUI/UseCauldron
-@onready var tooltip_use_anvil: RichTextLabel = $GameUI/UseAnvil
+var cauldron_items = []
+var shop_interface_reference: ShopInterface = null
+
+@onready var cauldron_object: Area2D = $Cauldron
+@onready var anvil_object: Area2D = $Anvil
 
 func _ready() -> void:
 	super._ready()
+	randomize()
+	shop_interface_reference = game_interface.intermediate_ui
 	
 	$Cauldron/Sprite2D.play("cauldron")
 	$Anvil/Sprite2D.play("anvil")
 	
-	tooltip_use_cauld.self_modulate = Color(1,1,1,0)
-	tooltip_use_anvil.self_modulate = Color(1,1,1,0)
+	roll_shop_content()
+
+func roll_shop_content() -> void:
+	cauldron_items = []
+	
+	# Loop for no duplicates
+	# If we just can't get a good roll, limit options
+	for try in range(0,15):
+		var item = generate_shop_item()
+		
+		if not (item in cauldron_items):
+			cauldron_items.append(item)
+			if len(cauldron_items) == 3:
+				break
+	
+	cauldron_items.sort_custom(func(a,b): return int(a["Type"]) < int(b["Type"]))
+	shop_interface_reference.set_shop_items(cauldron_items)
+
+func generate_shop_item() -> Dictionary:
+	# Template
+	var shop_item = {
+		"Type": ShopItem.ShopIds.Engraving,
+		"ItemId": ""
+	}
+	
+	var item_type: ShopItem.ShopIds = get_weighted_item_type()
+	shop_item["Type"] = item_type
+	
+	if shop_item["Type"] == ShopItem.ShopIds.Tome:
+		# 60% Evolution, 40% Base if possible
+		var evolution_options = find_evolution_options()
+		var luck_roll: int = randi_range(1,10)
+		
+		if (!evolution_options.is_empty()) and (luck_roll <= 6):
+			shop_item["ItemId"] = evolution_options.pick_random()
+		else:
+			var base_tomes = GameTools.get_mutliple_dicts_by_keyval(GameData.WeaponData, "CraftRequires", "basic")
+			base_tomes.erase(GameTools.get_dict_by_keyval(GameData.WeaponData, "Id", "basic"))
+			shop_item["ItemId"] = base_tomes.pick_random()["Id"]
+		
+	elif shop_item["Type"] == ShopItem.ShopIds.Engraving:
+		shop_item["ItemId"] = GameData.EngravingData.pick_random()["Id"]
+	
+	return shop_item
+
+## Picks a ShopID for shop generation using weighted values
+func get_weighted_item_type() -> ShopItem.ShopIds:
+	const type_weights = {
+		ShopItem.ShopIds.Tome: 50,
+		ShopItem.ShopIds.Engraving: 30,
+		ShopItem.ShopIds.Accessory: 5,
+		ShopItem.ShopIds.Instant: 10
+	}
+	
+	var total_weights: int = 0
+	for weight in type_weights.values(): total_weights += weight
+	
+	var roll: int = randi_range(1, total_weights)
+	for shop_id in type_weights:
+		roll -= type_weights[shop_id]
+		if roll <= 0:
+			return shop_id
+	
+	return ShopItem.ShopIds.Tome
+
+## Searches through Player Inventory to see if there are any evolutions available.
+## Returns a list of Tome IDs for Evolutions
+## Always skips the base tomes (ones that require "Basic")
+func find_evolution_options() -> Array:
+	var available_evolutions = []
+	var owned_tomes = []
+	
+	for tome in GameData.PlayerInventory["Weapons"]:
+		owned_tomes.append(tome["Id"])
+	
+	for tome in GameData.WeaponData:
+		var requirements: PackedStringArray = tome["CraftRequires"].split("+")
+		var can_evolve: bool = true
+		if len(requirements) < 2: continue
+		
+		# Check whether the player owns every required tome.
+		for required_tome in requirements:
+			if not owned_tomes.has(required_tome):
+				can_evolve = false
+				break
+		
+		if can_evolve:
+			available_evolutions.append(tome["Id"])
+	
+	return available_evolutions
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_released("use_cauldron"):
+		if (game_player.damage_area in cauldron_object.get_overlapping_areas()) and game_player.Active:
+			game_player.Active = false
+			game_interface.intermediate_ui.open_cauldron()
 
 func enter_cauldron(area: Area2D) -> void:
 	if area.get_parent() is Player:
-		create_tween().tween_property(tooltip_use_cauld, "self_modulate", Color(1,1,1,1), 0.2)
+		create_tween().tween_property(game_interface.tooltip_use_cauld, "self_modulate", Color(1,1,1,1), 0.2)
 
 func exit_cauldron(area: Area2D) -> void:
 	if area.get_parent() is Player:
-		create_tween().tween_property(tooltip_use_cauld, "self_modulate", Color(1,1,1,0), 0.2)
+		create_tween().tween_property(game_interface.tooltip_use_cauld, "self_modulate", Color(1,1,1,0), 0.2)
 
 func enter_anvil(area: Area2D) -> void:
 	if area.get_parent() is Player:
-		create_tween().tween_property(tooltip_use_anvil, "self_modulate", Color(1,1,1,1), 0.2)
+		create_tween().tween_property(game_interface.tooltip_use_anvil, "self_modulate", Color(1,1,1,1), 0.2)
 
 func exit_anvil(area: Area2D) -> void:
 	if area.get_parent() is Player:
-		create_tween().tween_property(tooltip_use_anvil, "self_modulate", Color(1,1,1,0), 0.2)
+		create_tween().tween_property(game_interface.tooltip_use_anvil, "self_modulate", Color(1,1,1,0), 0.2)

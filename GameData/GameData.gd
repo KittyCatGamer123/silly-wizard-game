@@ -35,10 +35,10 @@ var PlayerInventory: Dictionary = {
 enum Debuffs { Weakened, OnFire  }
 
 const EssenceScene = preload("res://Entities/Essence/Essence.tscn")
-var Essence = 0
+var Essence = 1000
 
-# Easter Egg in which player gains 5 Essence for making a dummy fully rotate
-# Only once per run.
+## Easter Egg in which player gains 5 Essence for making a dummy fully rotate
+## Only once per run.
 var TrainingDummyRotationEssence: bool = false
 
 func _ready() -> void:
@@ -51,7 +51,7 @@ func _ready() -> void:
 func reset_player_data() -> void:
 	LEVEL = 1
 	
-	var base_tome = get_base_weapon_itemtype("plasma")
+	var base_tome = get_base_weapon_itemtype("basic")
 	#var base_tome = get_base_weapon_itemtype("tesla")
 	#base_tome["Engraving"] = get_base_engrave_itemtype("overcharged")
 	
@@ -67,6 +67,12 @@ func reset_player_data() -> void:
 		"Accessories": [],
 		"ChargeCast": {}
 	}
+	
+	#DEV_dummy_inventory_items()
+
+func DEV_dummy_inventory_items() -> void:
+	for i in range(0,6):
+		PlayerInventory["Weapons"].append(WeaponData.pick_random())
 
 func get_weapon_title(weapon_data: Dictionary) -> String:
 	var weapon_name: String = weapon_data["Name"] + " Tome"
