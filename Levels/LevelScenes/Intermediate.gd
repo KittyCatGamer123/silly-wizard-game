@@ -9,13 +9,19 @@ var shop_interface_reference: ShopInterface = null
 
 func _ready() -> void:
 	super._ready()
-	randomize()
+	seed(3333361550)
 	shop_interface_reference = game_interface.intermediate_ui
 	
 	$Cauldron/Sprite2D.play("cauldron")
 	$Anvil/Sprite2D.play("anvil")
 	
 	roll_shop_content()
+
+#func new_seed() -> void:
+	#randomize()
+	#var rand_seed = randi()
+	#seed(rand_seed)
+	#print(rand_seed)
 
 func roll_shop_content() -> void:
 	cauldron_items = []
@@ -58,7 +64,7 @@ func generate_shop_item(item_type_override: ShopItem.ShopIds = -1) -> Dictionary
 		if (!evolution_options.is_empty()) and (luck_roll <= 8):
 			shop_item["ItemId"] = evolution_options.pick_random()
 		else:
-			var base_tome = GameTools.get_dict_by_keyval(GameData.WeaponData, "Id", "basic")
+			var base_tome = GameData.get_base_weapon_itemtype("basic")
 			shop_item["ItemId"] = base_tome["Id"]
 		
 	elif shop_item["Type"] == ShopItem.ShopIds.Engraving:

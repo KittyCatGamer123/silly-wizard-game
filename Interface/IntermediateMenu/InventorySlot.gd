@@ -25,9 +25,11 @@ func set_slot_data(_slot_type: String, inventory_data: Dictionary) -> void:
 		"Weapons":
 			item_icon.texture = GameData.get_weapon_sprite(inventory_data["Id"])
 			
-			if !inventory_data["Engraving"].is_empty():
-				engrave_icon.texture = GameData.get_engraving_sprite(inventory_data["Engraving"]["Id"])
-				engrave_icon.visible = true
+			var engrav = inventory_data.get("Engraving", null)
+			if engrav != null:
+				if !inventory_data["Engraving"].is_empty():
+					engrave_icon.texture = GameData.get_engraving_sprite(inventory_data["Engraving"]["Id"])
+					engrave_icon.visible = true
 		
 		"Engravings":
 			item_icon.texture = GameData.get_engraving_sprite(inventory_data["Id"])

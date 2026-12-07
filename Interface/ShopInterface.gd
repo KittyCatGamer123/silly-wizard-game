@@ -106,7 +106,7 @@ func close_cauldron() -> void:
 	interface_reference.player_reference.Active = true
 	cauldron_menu.visible = false
 
-func cauldron_item_purchased(shop_data: Dictionary, item_data: Dictionary) -> void:
+func cauldron_item_purchased(shop_data: Dictionary, item_data: Dictionary, inventory_item_data: Dictionary) -> void:
 	match shop_data["Type"]:
 		ShopItem.ShopIds.Tome: 
 			# If evolution, remove two tomes and add to list
@@ -132,15 +132,14 @@ func cauldron_item_purchased(shop_data: Dictionary, item_data: Dictionary) -> vo
 				interface_reference.major_player_values_changed()
 			
 			elif len(evolution_requirements) == 1:
-				var new_tome = GameData.get_base_weapon_itemtype(shop_data["ItemId"])
 				var from_tome = GameTools.get_dict_by_keyval(GameData.PlayerInventory["Weapons"], "Id", evolution_requirements[0])
 				
 				# Inherit engraving
 				if from_tome.has("Engraving"):
-					new_tome["Engraving"] = from_tome["Engraving"]
+					inventory_item_data["Engraving"] = from_tome["Engraving"]
 				
 				var from_tome_index: int = GameData.PlayerInventory["Weapons"].find(from_tome)
-				GameData.PlayerInventory["Weapons"][from_tome_index] = new_tome
+				GameData.PlayerInventory["Weapons"][from_tome_index] = inventory_item_data
 				
 				if GameData.CurrentLoadoutIndex == from_tome_index:
 					GameData.set_loadout_weapon(from_tome_index)
@@ -148,8 +147,7 @@ func cauldron_item_purchased(shop_data: Dictionary, item_data: Dictionary) -> vo
 				interface_reference.major_player_values_changed()
 			
 			else:
-				var item = GameTools.get_dict_by_keyval(GameData.WeaponData, "Id", shop_data["ItemId"])
-				GameData.PlayerInventory["Weapons"].append(item)
+				GameData.PlayerInventory["Weapons"].append(inventory_item_data)
 	
 	for item in cauldron_options.get_children():
 		if item is ShopItem:

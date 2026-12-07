@@ -2,13 +2,17 @@ extends Button
 class_name ShopItem
 
 enum ShopIds { Tome, Engraving, Accessory, Instant }
+
 var ShopData: Dictionary = {
 	"Type": ShopIds.Tome,
 	"ItemId": "basic"
 }
 
-## The data in relation to the Shop Type
+## The data in relation to the Shop Type (eg WeaponData)
 var ItemData: Dictionary = {}
+
+## Inventory version of data 
+var InventoryItemData: Dictionary = {}
 
 var ItemPurchased: bool = false
 var ItemCost: int = 999
@@ -31,13 +35,16 @@ var item_plus_scene = preload("res://Interface/IntermediateMenu/plus.tscn")
 func set_shop_data(incoming_shop_data: Dictionary) -> void:
 	ShopData = incoming_shop_data
 	
+	# Getting data for item based on type
 	match ShopData["Type"]:
 		ShopIds.Tome:
 			ItemData = GameTools.get_dict_by_keyval(GameData.WeaponData, "Id", ShopData["ItemId"])
+			InventoryItemData = GameData.get_base_weapon_itemtype(ShopData["ItemId"])
 			ItemCost = ItemData["EssenceCost"]
 		
 		ShopIds.Engraving:
 			ItemData = GameTools.get_dict_by_keyval(GameData.EngravingData, "Id", ShopData["ItemId"])
+			InventoryItemData = GameData.get_base_weapon_itemtype(ShopData["ItemId"])
 			ItemCost = ItemData["EssenceCost"]
 	
 	set_shop_visuals()
@@ -121,4 +128,4 @@ func item_pressed() -> void:
 	ItemPurchased = true
 	update_affordability()
 	
-	shop_reference.cauldron_item_purchased(ShopData, ItemData)
+	shop_reference.cauldron_item_purchased(ShopData, ItemData, InventoryItemData)
