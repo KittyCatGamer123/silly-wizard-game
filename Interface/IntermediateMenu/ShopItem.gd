@@ -128,4 +128,4 @@ func item_pressed() -> void:
 	ItemPurchased = true
 	update_affordability()
 	
-	shop_reference.cauldron_item_purchased(ShopData, ItemData, InventoryItemData)
+	shop_reference.cauldron_interface.cauldron_item_purchased(ShopData, ItemData, InventoryItemData)

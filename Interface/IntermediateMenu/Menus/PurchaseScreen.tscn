@@ -1,0 +1,407 @@
+[gd_scene format=3 uid="uid://bkdjr63em1p46"]
+
+[ext_resource type="Script" uid="uid://38ob2i7wifxm" path="res://Interface/IntermediateMenu/Menus/PurchaseScreen.gd" id="1_5f5hq"]
+[ext_resource type="Texture2D" uid="uid://bb4pxdmcc20jf" path="res://Entities/particle.png" id="1_hj0uw"]
+[ext_resource type="Texture2D" uid="uid://dakd54pkcqusc" path="res://Weapons/Tomes/basic.png" id="2_5f5hq"]
+[ext_resource type="Texture2D" uid="uid://cvo45swx86f6x" path="res://Weapons/Engravings/homing.png" id="3_v7ajo"]
+[ext_resource type="FontFile" uid="uid://bcrta3hfgkhp2" path="res://Resources/YoungSerif-Regular.ttf" id="4_ro286"]
+
+[sub_resource type="Curve" id="Curve_63o1w"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.08108109, 1), 0.0, 0.0, 0, 0, Vector2(0.91891897, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_xk1xd"]
+curve = SubResource("Curve_63o1w")
+
+[sub_resource type="Curve" id="Curve_xk1xd"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7702703, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_yfigq"]
+curve = SubResource("Curve_xk1xd")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_63o1w"]
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.0
+emission_ring_radius = 250.0
+emission_ring_inner_radius = 30.0
+emission_ring_cone_angle = 90.0
+radial_velocity_min = -100.00002
+radial_velocity_max = -25.000021
+gravity = Vector3(0, 0, 0)
+radial_accel_min = -2.2351742e-06
+radial_accel_max = -2.2351742e-06
+scale_min = 2.0
+scale_max = 4.0
+scale_curve = SubResource("CurveTexture_yfigq")
+color = Color(0.7479999, 0.64, 1, 1)
+alpha_curve = SubResource("CurveTexture_xk1xd")
+hue_variation_min = -0.050000023
+hue_variation_max = 0.049999975
+
+[sub_resource type="Animation" id="Animation_ajgvb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Charging:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Item:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 2)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Item:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(568, 343)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Confirmation:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Confirmation:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Charging:speed_scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.001),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_ytdn0"]
+resource_name = "animation"
+length = 0.45
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0.78431374)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Charging:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.01),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Item:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.15, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.1, 0.1), Vector2(2.1, 2.1), Vector2(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_fgwan"]
+resource_name = "completed"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Item:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.16666667, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(568, 343), Vector2(568, 263), Vector2(568, 243), Vector2(568, 258)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Item:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.16666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2.1, 2.1), Vector2(2, 2)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Confirmation:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.15),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Confirmation:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.1, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ne6t8"]
+resource_name = "end"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fgwan"]
+_data = {
+&"RESET": SubResource("Animation_ajgvb"),
+&"animation": SubResource("Animation_ytdn0"),
+&"completed": SubResource("Animation_fgwan"),
+&"end": SubResource("Animation_ne6t8")
+}
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_63o1w"]
+light_mode = 1
+
+[sub_resource type="Curve" id="Curve_nq6uu"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7702703, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_5sv4a"]
+curve = SubResource("Curve_nq6uu")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ajgvb"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 140.0
+spread = 0.0
+radial_velocity_min = 99.99998
+radial_velocity_max = 299.99997
+gravity = Vector3(0, 0, 0)
+radial_accel_min = -2.2351742e-06
+radial_accel_max = -2.2351742e-06
+scale_min = 3.0
+scale_max = 5.0
+scale_curve = SubResource("CurveTexture_5sv4a")
+color = Color(0.7479999, 0.64, 1, 1)
+hue_variation_min = -0.050000023
+hue_variation_max = 0.049999975
+
+[sub_resource type="LabelSettings" id="LabelSettings_ytdn0"]
+font = ExtResource("4_ro286")
+font_size = 35
+shadow_size = 3
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fgwan"]
+font = ExtResource("4_ro286")
+font_size = 20
+font_color = Color(0.6133905, 0.6133902, 0.61339027, 1)
+shadow_size = 3
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 3)
+
+[node name="PurchaseScreen" type="ColorRect" unique_id=1393672050]
+z_index = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+script = ExtResource("1_5f5hq")
+
+[node name="Charging" type="GPUParticles2D" parent="." unique_id=1160531150]
+position = Vector2(600, 375)
+emitting = false
+amount = 40
+texture = ExtResource("1_hj0uw")
+lifetime = 3.0
+process_material = SubResource("ParticleProcessMaterial_63o1w")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1451283364]
+libraries/ = SubResource("AnimationLibrary_fgwan")
+
+[node name="Release" type="GPUParticles2D" parent="." unique_id=1936228933]
+material = SubResource("CanvasItemMaterial_63o1w")
+position = Vector2(600, 375)
+emitting = false
+amount = 50
+texture = ExtResource("1_hj0uw")
+lifetime = 3.0
+one_shot = true
+speed_scale = 5.0
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_ajgvb")
+
+[node name="Item" type="TextureRect" parent="." unique_id=693070879]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 31.999817
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("2_5f5hq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Engrave" type="TextureRect" parent="Item" unique_id=715123220]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.9998703
+offset_top = 2.9998627
+offset_right = -2.9998703
+offset_bottom = -2.9998627
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("3_v7ajo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AnimationDuration" type="Timer" parent="." unique_id=800822591]
+wait_time = 2.5
+one_shot = true
+
+[node name="Confirmation" type="Label" parent="." unique_id=1637830467]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -297.0
+offset_top = 26.0
+offset_right = 297.0
+offset_bottom = 76.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "ACCESSORY CRAFTED"
+label_settings = SubResource("LabelSettings_ytdn0")
+horizontal_alignment = 1
+
+[node name="Continue" type="Label" parent="Confirmation" unique_id=459687540]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -297.0
+offset_top = 23.0
+offset_right = 297.0
+offset_bottom = 73.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Click to Continue"
+label_settings = SubResource("LabelSettings_fgwan")
+horizontal_alignment = 1

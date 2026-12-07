@@ -1,0 +1,510 @@
+[gd_scene format=3 uid="uid://e8vsohsd67lw"]
+
+[ext_resource type="Script" uid="uid://bjy5ngl5nimff" path="res://Interface/IntermediateMenu/Menus/AnvilInterface.gd" id="1_brsjl"]
+[ext_resource type="Texture2D" uid="uid://bb4pxdmcc20jf" path="res://Entities/particle.png" id="1_h1e0m"]
+[ext_resource type="Shader" uid="uid://ddmgwm5h2f5pg" path="res://Resources/gradient_overlay.gdshader" id="2_brsjl"]
+[ext_resource type="Texture2D" uid="uid://bmuwkbpd5jm3l" path="res://Interface/InterfaceAssets/panel_ui.png" id="3_x81mq"]
+[ext_resource type="FontFile" uid="uid://bcrta3hfgkhp2" path="res://Resources/YoungSerif-Regular.ttf" id="4_h21e4"]
+[ext_resource type="Shader" uid="uid://do6hhl31g8ohl" path="res://Resources/text_glint.gdshader" id="5_7hk2b"]
+[ext_resource type="Texture2D" uid="uid://dgk5j187bvu3v" path="res://Interface/InterfaceAssets/panel_ui_grey.png" id="6_mvv42"]
+[ext_resource type="Theme" uid="uid://b4xqwaperen8d" path="res://Interface/IntermediateMenu/ShopItemTheme.tres" id="7_2hhpl"]
+
+[sub_resource type="Gradient" id="Gradient_ytdn0"]
+colors = PackedColorArray(1, 0, 0.7166667, 0.19215687, 1, 0, 0.7166667, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fgwan"]
+gradient = SubResource("Gradient_ytdn0")
+fill_from = Vector2(0.5521739, 1)
+fill_to = Vector2(0.5608696, 0)
+
+[sub_resource type="Gradient" id="Gradient_fgwan"]
+offsets = PackedFloat32Array(0, 0.0882353, 0.7941176, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ne6t8"]
+gradient = SubResource("Gradient_fgwan")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1xakr"]
+lifetime_randomness = 0.2
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(600, 93, 1)
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+angular_velocity_min = -50.000015
+angular_velocity_max = 49.99998
+gravity = Vector3(0, -10, 0)
+scale_min = 2.0
+scale_max = 5.0
+color = Color(1, 0, 0.7166667, 1)
+color_ramp = SubResource("GradientTexture1D_ne6t8")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = 0.119999975
+turbulence_noise_scale = 10.0
+turbulence_noise_speed_random = 0.1
+turbulence_influence_min = 0.0
+turbulence_influence_max = 0.0
+turbulence_initial_displacement_min = 1.490116e-06
+turbulence_initial_displacement_max = 1.0000015
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ajgvb"]
+shader = ExtResource("2_brsjl")
+shader_parameter/first_color = Color(0.4958055, 9.337366e-06, 0.35066065, 0.63529414)
+shader_parameter/second_color = Color(0.49556696, 0, 0.003001241, 0.59607846)
+shader_parameter/position = 0.0
+shader_parameter/size = 0.60000000475
+shader_parameter/angle = 324.846015430185
+
+[sub_resource type="LabelSettings" id="LabelSettings_1ay4j"]
+font = ExtResource("4_h21e4")
+font_size = 35
+font_color = Color(1, 0.7975, 0.19, 1)
+shadow_size = 3
+shadow_color = Color(0.1, 0, 0, 1)
+shadow_offset = Vector2(4, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7pfls"]
+paragraph_spacing = -9.0
+font = ExtResource("4_h21e4")
+font_size = 15
+font_color = Color(1, 1, 1, 0.7647059)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ytdn0"]
+resource_local_to_scene = true
+shader = ExtResource("5_7hk2b")
+shader_parameter/shine_color = Color(1, 0.886, 0.64, 1)
+shader_parameter/shine_progress = 0.0
+shader_parameter/shine_size = 0.499999988824
+shader_parameter/shine_angle = 45.0
+shader_parameter/text_size = Vector2(100, 100)
+
+[sub_resource type="LabelSettings" id="LabelSettings_1xakr"]
+font = ExtResource("4_h21e4")
+font_size = 23
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fgwan"]
+texture = ExtResource("6_mvv42")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+modulate_color = Color(0.4351923, 0.43519226, 0.43519226, 1)
+
+[sub_resource type="Theme" id="Theme_nq6uu"]
+ScrollContainer/colors/scroll_hint_horizontal_color = Color(0, 0, 0, 1)
+ScrollContainer/colors/scroll_hint_vertical_color = Color(0, 0, 0, 1)
+ScrollContainer/icons/scroll_hint_horizontal = null
+ScrollContainer/icons/scroll_hint_vertical = null
+ScrollContainer/styles/focus = null
+ScrollContainer/styles/panel = SubResource("StyleBoxTexture_fgwan")
+
+[sub_resource type="LabelSettings" id="LabelSettings_am13a"]
+font = ExtResource("4_h21e4")
+font_size = 25
+shadow_size = 3
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xk1xd"]
+resource_local_to_scene = true
+shader = ExtResource("5_7hk2b")
+shader_parameter/shine_color = Color(1, 0.886, 0.64, 1)
+shader_parameter/shine_progress = 0.0
+shader_parameter/shine_size = 0.499999988824
+shader_parameter/shine_angle = 45.0
+shader_parameter/text_size = Vector2(100, 100)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ajgvb"]
+font = ExtResource("4_h21e4")
+font_size = 20
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ajgvb"]
+load_path = "res://.godot/imported/panel_ui.png-4fc012ed1a2f6b71b11aafbd04b0930a.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ytdn0"]
+texture = SubResource("CompressedTexture2D_ajgvb")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+modulate_color = Color(0.59717613, 0.59717613, 0.5971761, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fgwan"]
+load_path = "res://.godot/imported/panel_ui.png-4fc012ed1a2f6b71b11aafbd04b0930a.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ne6t8"]
+texture = SubResource("CompressedTexture2D_fgwan")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+modulate_color = Color(1.353256, 1.353256, 1.353256, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1xakr"]
+load_path = "res://.godot/imported/panel_ui.png-4fc012ed1a2f6b71b11aafbd04b0930a.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q75uc"]
+texture = SubResource("CompressedTexture2D_1xakr")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5whti"]
+load_path = "res://.godot/imported/panel_ui.png-4fc012ed1a2f6b71b11aafbd04b0930a.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f445c"]
+texture = SubResource("CompressedTexture2D_5whti")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+modulate_color = Color(0.75, 0.75, 0.75, 1)
+
+[sub_resource type="Theme" id="Theme_gufp8"]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_disabled_color = Color(0, 0, 0, 1)
+Button/colors/font_focus_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0, 0, 0, 1)
+Button/colors/icon_disabled_color = Color(0, 0, 0, 1)
+Button/colors/icon_focus_color = Color(0, 0, 0, 1)
+Button/colors/icon_hover_color = Color(0, 0, 0, 1)
+Button/colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+Button/colors/icon_normal_color = Color(0, 0, 0, 1)
+Button/colors/icon_pressed_color = Color(0, 0, 0, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/h_separation = 0
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 0
+Button/font_sizes/font_size = 16
+Button/fonts/font = null
+Button/styles/disabled = SubResource("StyleBoxTexture_ytdn0")
+Button/styles/focus = null
+Button/styles/hover = SubResource("StyleBoxTexture_ne6t8")
+Button/styles/normal = SubResource("StyleBoxTexture_q75uc")
+Button/styles/pressed = SubResource("StyleBoxTexture_f445c")
+
+[sub_resource type="Animation" id="Animation_xk1xd"]
+length = 0.16666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BackGrad:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0.78431374)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Menu:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_63o1w"]
+resource_name = "display"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BackGrad:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.16666667, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.36666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0.78431374)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Menu:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.3, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.1, 1.1), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_nq6uu"]
+resource_name = "reset"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ajgvb"]
+_data = {
+&"RESET": SubResource("Animation_xk1xd"),
+&"display": SubResource("Animation_63o1w"),
+&"reset": SubResource("Animation_nq6uu")
+}
+
+[node name="AnvilInterface" type="ColorRect" unique_id=797824538]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.78431374)
+script = ExtResource("1_brsjl")
+
+[node name="BackGrad" type="TextureRect" parent="." unique_id=1005357011]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 483.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_fgwan")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="BackGrad" unique_id=1714756227]
+position = Vector2(600, 229)
+amount = 30
+texture = ExtResource("1_h1e0m")
+lifetime = 3.0
+preprocess = 0.5
+process_material = SubResource("ParticleProcessMaterial_1xakr")
+
+[node name="Menu" type="NinePatchRect" parent="." unique_id=2056168539]
+material = SubResource("ShaderMaterial_ajgvb")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -315.0
+offset_top = -319.0
+offset_right = 219.0
+offset_bottom = 319.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("3_x81mq")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="TitleContainer" type="VBoxContainer" parent="Menu" unique_id=1178850683]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 18.0
+offset_right = -5.0
+offset_bottom = -547.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 1
+
+[node name="Title" type="Label" parent="Menu/TitleContainer" unique_id=1142059420]
+layout_mode = 2
+text = "Anvil"
+label_settings = SubResource("LabelSettings_1ay4j")
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Menu/TitleContainer" unique_id=1410789469]
+layout_mode = 2
+text = "Select two items in your inventory to combine together!"
+label_settings = SubResource("LabelSettings_7pfls")
+horizontal_alignment = 1
+
+[node name="InvMenu" type="VBoxContainer" parent="Menu" unique_id=507376175]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 45.0
+offset_top = 107.0
+offset_right = -45.0
+offset_bottom = -111.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InvTitle" type="Label" parent="Menu/InvMenu" unique_id=1197984621]
+material = SubResource("ShaderMaterial_ytdn0")
+layout_mode = 2
+mouse_filter = 1
+text = "Tomes"
+label_settings = SubResource("LabelSettings_1xakr")
+
+[node name="TomeInv" type="ScrollContainer" parent="Menu/InvMenu" unique_id=429566030]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+theme = SubResource("Theme_nq6uu")
+horizontal_scroll_mode = 3
+
+[node name="GridContainer" type="GridContainer" parent="Menu/InvMenu/TomeInv" unique_id=1821463071]
+custom_minimum_size = Vector2(390, 80)
+layout_mode = 2
+columns = 5
+
+[node name="EngravTitle" type="Label" parent="Menu/InvMenu" unique_id=638803071]
+material = SubResource("ShaderMaterial_ytdn0")
+layout_mode = 2
+mouse_filter = 1
+text = "Engravings"
+label_settings = SubResource("LabelSettings_1xakr")
+
+[node name="EngravInv" type="ScrollContainer" parent="Menu/InvMenu" unique_id=569606445]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+theme = SubResource("Theme_nq6uu")
+horizontal_scroll_mode = 3
+
+[node name="GridContainer" type="GridContainer" parent="Menu/InvMenu/EngravInv" unique_id=2064427116]
+custom_minimum_size = Vector2(390, 80)
+layout_mode = 2
+columns = 5
+
+[node name="ComboTitle" type="Label" parent="Menu/InvMenu" unique_id=2017929575]
+material = SubResource("ShaderMaterial_ytdn0")
+layout_mode = 2
+mouse_filter = 1
+text = "Combination"
+label_settings = SubResource("LabelSettings_1xakr")
+
+[node name="ComboContainer" type="HBoxContainer" parent="Menu/InvMenu" unique_id=434143345]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="TomeSlot" type="Button" parent="Menu/InvMenu/ComboContainer" unique_id=873920192]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme = ExtResource("7_2hhpl")
+
+[node name="Plus" type="Label" parent="Menu/InvMenu/ComboContainer" unique_id=885297486]
+layout_mode = 2
+text = "+"
+label_settings = SubResource("LabelSettings_am13a")
+
+[node name="EngravingSlot" type="Button" parent="Menu/InvMenu/ComboContainer" unique_id=292025927]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme = ExtResource("7_2hhpl")
+
+[node name="ResultTitle" type="Label" parent="Menu/InvMenu/ComboContainer" unique_id=628859821]
+layout_mode = 2
+text = "="
+label_settings = SubResource("LabelSettings_am13a")
+
+[node name="ResultSlot" type="NinePatchRect" parent="Menu/InvMenu/ComboContainer" unique_id=1131712672]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+texture = ExtResource("6_mvv42")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="BottomButtons" type="HBoxContainer" parent="Menu" unique_id=1600129141]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 559.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 55
+alignment = 1
+
+[node name="Done" type="Button" parent="Menu/BottomButtons" unique_id=514381279]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+theme = ExtResource("7_2hhpl")
+
+[node name="Title" type="Label" parent="Menu/BottomButtons/Done" unique_id=2064965185]
+material = SubResource("ShaderMaterial_xk1xd")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+text = "Close"
+label_settings = SubResource("LabelSettings_ajgvb")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Merge" type="Button" parent="Menu/BottomButtons" unique_id=863080134]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+theme = SubResource("Theme_gufp8")
+disabled = true
+
+[node name="Title" type="Label" parent="Menu/BottomButtons/Merge" unique_id=1843384695]
+material = SubResource("ShaderMaterial_xk1xd")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+text = "Combine"
+label_settings = SubResource("LabelSettings_ajgvb")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1822118005]
+libraries/ = SubResource("AnimationLibrary_ajgvb")
+
+[connection signal="pressed" from="Menu/BottomButtons/Done" to="." method="close_menu"]

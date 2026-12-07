@@ -45,7 +45,7 @@ func roll_shop_content() -> void:
 				break
 	
 	cauldron_items.sort_custom(func(a,b): return int(a["Type"]) < int(b["Type"]))
-	shop_interface_reference.set_shop_items(cauldron_items)
+	shop_interface_reference.cauldron_interface.set_shop_items(cauldron_items)
 
 func generate_shop_item(item_type_override: ShopItem.ShopIds = -1) -> Dictionary:
 	# Template

@@ -1,7 +1,7 @@
 extends Button
 class_name InventorySlot
 
-var intermediate_reference: ShopInterface = null
+var inventory_interface_ref: InventoryInterface = null
 @onready var item_icon: TextureRect = $ItemIcon
 @onready var engrave_icon: TextureRect = $EngravingIcon
 
@@ -45,4 +45,4 @@ func slot_selected() -> void:
 	if is_selected or (slot_type != "Weapons"):
 		return
 	
-	intermediate_reference.inventory_weapon_selected(self)
+	inventory_interface_ref.inventory_weapon_selected(self)
