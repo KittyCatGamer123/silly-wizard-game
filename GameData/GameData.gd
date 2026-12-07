@@ -69,7 +69,7 @@ func reset_player_data() -> void:
 		"ChargeCast": {}
 	}
 	
-	#DEV_dummy_inventory_items()
+	DEV_dummy_inventory_items()
 	set_loadout_weapon(0)
 
 func DEV_dummy_inventory_items() -> void:
@@ -78,6 +78,9 @@ func DEV_dummy_inventory_items() -> void:
 		var engrav = get_base_engrave_itemtype(EngravingData.pick_random()["Id"])
 		weapon["Engraving"] = engrav
 		PlayerInventory["Weapons"].append(weapon)
+	for i in range(0,3):
+		var engrav = get_base_engrave_itemtype(EngravingData.pick_random()["Id"])
+		PlayerInventory["Engravings"].append(engrav)
 
 func get_weapon_title(weapon_data: Dictionary) -> String:
 	var weapon_name: String = weapon_data["Name"] + " Tome"

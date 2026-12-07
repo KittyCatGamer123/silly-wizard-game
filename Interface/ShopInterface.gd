@@ -4,6 +4,11 @@ class_name ShopInterface
 @onready var interface_reference: GameUI = get_parent()
 @onready var info_bubble: NinePatchRect = $CauldronInterface/Menu/Bubble
 
+@onready var inventory_menu: ColorRect = $InventoryInterface
+@onready var inventory_grid: GridContainer = $InventoryInterface/Menu/ScrollContainer/GridContainer
+@onready var inventory_animator: AnimationPlayer = $InventoryInterface/Menu/AnimationPlayer
+var inventory_slot_scene = preload("res://Interface/IntermediateMenu/InventorySlot.tscn")
+
 @onready var cauldron_menu: ColorRect = $CauldronInterface
 @onready var cauldron_options: VBoxContainer = $CauldronInterface/Menu/CauldronOptions
 @onready var cauldron_anim: AnimationPlayer = $CauldronInterface/AnimationPlayer
@@ -22,6 +27,7 @@ var purchase_anim_await_confirm: bool = false
 var info_bubble_tween: Tween = null
 
 func _ready() -> void:
+	inventory_menu.visible = false
 	cauldron_menu.visible = false
 	info_bubble.modulate = Color(1,1,1,0)
 	
@@ -29,6 +35,8 @@ func _ready() -> void:
 	purchase_animator.play("RESET")
 	purchase_particles.emitting = false
 	purchase_particle_release.emitting = false
+	
+	update_inventory_menu()
 
 func _process(_delta: float) -> void:
 	if !purchase_timer.is_stopped():
@@ -50,6 +58,43 @@ func _input(event: InputEvent) -> void:
 		if event.is_pressed() and event.button_index == MouseButton.MOUSE_BUTTON_LEFT:
 			purchase_anim_await_confirm = false
 
+func update_inventory_menu() -> void:
+	for item in inventory_grid.get_children():
+		item.queue_free()
+	
+	# Double iteration so that we go in preferred order
+	var current_inventory = GameData.PlayerInventory
+	var inventory_idx: int = 0
+	
+	for key in current_inventory.keys():
+		for item in current_inventory[key]:
+			var slot: InventorySlot = inventory_slot_scene.instantiate()
+			inventory_grid.add_child(slot)
+			
+			slot.intermediate_reference = self
+			slot.inventory_index = inventory_idx
+			slot.set_slot_data(key, item)
+			
+			inventory_idx += 1
+
+func inventory_weapon_selected(slot: InventorySlot) -> void:
+	GameData.set_loadout_weapon(slot.inventory_index)
+	interface_reference.player_reference.update_loadout(GameData.CurrentPlayerLoadout)
+	interface_reference.major_player_values_changed()
+	
+	for item in inventory_grid.get_children():
+		(item as InventorySlot).update_slot()
+
+func open_inventory() -> void:
+	inventory_animator.play("display")
+	inventory_menu.visible = true
+
+func close_inventory() -> void:
+	inventory_animator.play_backwards("display")
+	await inventory_animator.animation_finished
+	interface_reference.player_reference.Active = true
+	inventory_menu.visible = false
+
 func open_cauldron() -> void:
 	interface_reference.player_reference.Active = false
 	cauldron_menu.visible = true
@@ -67,7 +112,7 @@ func cauldron_item_purchased(shop_data: Dictionary, item_data: Dictionary) -> vo
 			# If evolution, remove two tomes and add to list
 			# If item being evolved is in hotbar, replace hotbar item with new item
 			# Else, put into inventory
-			var evolution_requirements: PackedStringArray = item_data["CraftRequires"].split("+")
+			var evolution_requirements: PackedStringArray = item_data["CraftRequires"].split("+", false)
 			
 			# TODO: Fix up for further evolutions if needed
 			if len(evolution_requirements) == 2:
@@ -110,6 +155,7 @@ func cauldron_item_purchased(shop_data: Dictionary, item_data: Dictionary) -> vo
 		if item is ShopItem:
 			(item as ShopItem).update_affordability()
 	
+	update_inventory_menu()
 	_purchase_animation(shop_data)
 
 func _purchase_animation(item_data: Dictionary) -> void:

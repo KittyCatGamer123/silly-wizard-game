@@ -44,6 +44,8 @@ func reset_interface() -> void:
 	
 	tooltip_use_cauld.self_modulate = Color(1,1,1,0)
 	tooltip_use_anvil.self_modulate = Color(1,1,1,0)
+	tooltip_use_cauld.visible = true
+	tooltip_use_anvil.visible = true
 	intermediate_ui.visible = (game_reference.LEVEL_ID == -1)
 	
 	hurt_overlay.self_modulate = Color("FFF0")
@@ -108,8 +110,6 @@ func major_player_values_changed() -> void:
 	if player_reference:
 		hp_bar.max_value = player_reference.hp_max
 		mp_bar.max_value = player_reference.mp_max
-	
-	# TODO: Implement Engraving data
 	
 	var current_tome: Dictionary = GameData.CurrentPlayerLoadout["Weapon"]
 	var tome_sprite: Texture2D = GameData.get_weapon_sprite(current_tome["Id"])

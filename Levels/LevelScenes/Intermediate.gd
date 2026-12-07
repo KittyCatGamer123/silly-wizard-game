@@ -116,6 +116,11 @@ func _input(event: InputEvent) -> void:
 		if (game_player.damage_area in cauldron_object.get_overlapping_areas()) and game_player.Active:
 			game_player.Active = false
 			game_interface.intermediate_ui.open_cauldron()
+	
+	elif event.is_action_released("inventory_toggle"):
+		if game_player.Active:
+			game_player.Active = false
+			game_interface.intermediate_ui.open_inventory()
 
 func enter_cauldron(area: Area2D) -> void:
 	if area.get_parent() is Player:
