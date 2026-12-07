@@ -54,7 +54,7 @@ func reset_player_data() -> void:
 	
 	var base_tome = get_base_weapon_itemtype("basic")
 	#var base_tome = get_base_weapon_itemtype("tesla")
-	base_tome["Engraving"] = get_base_engrave_itemtype("homing")
+	#base_tome["Engraving"] = get_base_engrave_itemtype("homing")
 	
 	PlayerInventory = {
 		"Weapons": [base_tome],
@@ -121,7 +121,8 @@ func remove_inventory_weapon(weapon_index: int) -> void:
 
 func get_merged_tomes(tome1: Dictionary, tome2: Dictionary) -> Dictionary:
 	var id_combination: String = tome1["Id"] + "+" + tome2["Id"]
-	var tome_combination = GameTools.get_dict_by_keyval(WeaponData, "CraftRequires", id_combination)
+	var tome_combination_id: String = GameTools.get_dict_by_keyval(WeaponData, "CraftRequires", id_combination)["Id"]
+	var tome_combination: Dictionary = GameData.get_base_weapon_itemtype(tome_combination_id)
 	
 	if !tome1["Engraving"].is_empty():
 		tome_combination["Engraving"] = tome1["Engraving"]

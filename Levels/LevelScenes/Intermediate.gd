@@ -9,7 +9,10 @@ var shop_interface_reference: ShopInterface = null
 
 func _ready() -> void:
 	super._ready()
-	seed(3333361550)
+	
+	randomize()
+	#seed(3333361550)
+	
 	shop_interface_reference = game_interface.intermediate_ui
 	
 	$Cauldron/Sprite2D.play("cauldron")
@@ -17,11 +20,12 @@ func _ready() -> void:
 	
 	roll_shop_content()
 
-#func new_seed() -> void:
-	#randomize()
-	#var rand_seed = randi()
-	#seed(rand_seed)
-	#print(rand_seed)
+## Randomise seed and print into terminal
+func new_seed() -> void:
+	randomize()
+	var rand_seed = randi()
+	seed(rand_seed)
+	print(rand_seed)
 
 func roll_shop_content() -> void:
 	cauldron_items = []
@@ -118,10 +122,14 @@ func find_evolution_options() -> Array:
 	return available_evolutions
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_released("use_cauldron"):
+	if event.is_action_released("interact"):
 		if (game_player.damage_area in cauldron_object.get_overlapping_areas()) and game_player.Active:
 			game_player.Active = false
 			game_interface.intermediate_ui.open_cauldron()
+			
+		elif (game_player.damage_area in anvil_object.get_overlapping_areas()) and game_player.Active:
+			game_player.Active = false
+			game_interface.intermediate_ui.open_anvil()
 	
 	elif event.is_action_released("inventory_toggle"):
 		if game_player.Active:

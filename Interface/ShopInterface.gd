@@ -3,6 +3,7 @@ class_name ShopInterface
 
 @onready var interface_reference: GameUI = get_parent()
 @onready var info_bubble: NinePatchRect = $CauldronInterface/Menu/Bubble
+var speech_bubble_values = []
 
 @onready var inventory_menu: ColorRect = $InventoryInterface
 @onready var inventory_grid: GridContainer = $InventoryInterface/Menu/ScrollContainer/GridContainer
@@ -13,13 +14,22 @@ var inventory_slot_scene = preload("res://Interface/IntermediateMenu/InventorySl
 @onready var cauldron_options: VBoxContainer = $CauldronInterface/Menu/CauldronOptions
 @onready var cauldron_anim: AnimationPlayer = $CauldronInterface/AnimationPlayer
 var cauldron_option_scene = preload("res://Interface/IntermediateMenu/ShopItem.tscn")
-var speech_bubble_values = []
+
+@onready var anvil_menu: ColorRect = $AnvilInterface
+@onready var anvil_anim: AnimationPlayer = $AnvilInterface/AnimationPlayer
+@onready var anvil_tome_slotlist: GridContainer = $AnvilInterface/Menu/InvMenu/TomeInv/GridContainer
+@onready var anvil_engrave_slotlist: GridContainer = $AnvilInterface/Menu/InvMenu/EngravInv/GridContainer
+@onready var anvil_tome_slot: Button = $AnvilInterface/Menu/InvMenu/ComboContainer/TomeSlot
+@onready var anvil_engrave_slot: Button = $AnvilInterface/Menu/InvMenu/ComboContainer/EngravingSlot
+@onready var anvil_result_slot: NinePatchRect = $AnvilInterface/Menu/InvMenu/ComboContainer/ResultSlot
+var anvil_slot_scene = preload("res://Interface/IntermediateMenu/AnvilSlot.tscn")
 
 @onready var purchase_screen: ColorRect = $PurchaseScreen
 @onready var purchase_animator: AnimationPlayer = $PurchaseScreen/AnimationPlayer
 @onready var purchase_particles: GPUParticles2D = $PurchaseScreen/Charging
 @onready var purchase_particle_release: GPUParticles2D = $PurchaseScreen/Release
 @onready var purchase_item_anim: TextureRect = $PurchaseScreen/Item
+@onready var purchase_engrav_anim: TextureRect = $PurchaseScreen/Item/Engrave
 @onready var purchase_timer: Timer = $PurchaseScreen/AnimationDuration
 @onready var purchase_item_name: Label = $PurchaseScreen/Confirmation
 var purchase_anim_await_confirm: bool = false
@@ -29,6 +39,7 @@ var info_bubble_tween: Tween = null
 func _ready() -> void:
 	inventory_menu.visible = false
 	cauldron_menu.visible = false
+	anvil_menu.visible = false
 	info_bubble.modulate = Color(1,1,1,0)
 	
 	purchase_screen.visible = false
@@ -76,6 +87,8 @@ func update_inventory_menu() -> void:
 			slot.set_slot_data(key, item)
 			
 			inventory_idx += 1
+	
+	update_anvil_slots()
 
 func inventory_weapon_selected(slot: InventorySlot) -> void:
 	GameData.set_loadout_weapon(slot.inventory_index)
@@ -84,27 +97,6 @@ func inventory_weapon_selected(slot: InventorySlot) -> void:
 	
 	for item in inventory_grid.get_children():
 		(item as InventorySlot).update_slot()
-
-func open_inventory() -> void:
-	inventory_animator.play("display")
-	inventory_menu.visible = true
-
-func close_inventory() -> void:
-	inventory_animator.play_backwards("display")
-	await inventory_animator.animation_finished
-	interface_reference.player_reference.Active = true
-	inventory_menu.visible = false
-
-func open_cauldron() -> void:
-	interface_reference.player_reference.Active = false
-	cauldron_menu.visible = true
-	cauldron_anim.play("display")
-
-func close_cauldron() -> void:
-	cauldron_anim.play_backwards("display")
-	await cauldron_anim.animation_finished
-	interface_reference.player_reference.Active = true
-	cauldron_menu.visible = false
 
 func cauldron_item_purchased(shop_data: Dictionary, item_data: Dictionary, inventory_item_data: Dictionary) -> void:
 	match shop_data["Type"]:
@@ -154,9 +146,23 @@ func cauldron_item_purchased(shop_data: Dictionary, item_data: Dictionary, inven
 			(item as ShopItem).update_affordability()
 	
 	update_inventory_menu()
-	_purchase_animation(shop_data)
+	purchase_animation(shop_data)
 
-func _purchase_animation(item_data: Dictionary) -> void:
+func update_anvil_slots() -> void:
+	for item in anvil_tome_slotlist.get_children(): item.queue_free()
+	for item in anvil_engrave_slotlist.get_children(): item.queue_free()
+	
+	for tome in GameData.PlayerInventory["Weapons"]:
+		var slot: AnvilSlot = anvil_slot_scene.instantiate()
+		anvil_tome_slotlist.add_child(slot)
+		slot.set_slot_data(ShopItem.ShopIds.Tome, tome)
+	
+	for engrav in GameData.PlayerInventory["Engravings"]:
+		var slot: AnvilSlot = anvil_slot_scene.instantiate()
+		anvil_engrave_slotlist.add_child(slot)
+		slot.set_slot_data(ShopItem.ShopIds.Engraving, engrav)
+
+func purchase_animation(item_data: Dictionary) -> void:
 	var item_texture = null
 	var item_name = ""
 	
@@ -172,6 +178,7 @@ func _purchase_animation(item_data: Dictionary) -> void:
 	
 	purchase_item_anim.texture = preload("res://Entities/Essence/Essence.png")
 	purchase_item_name.text = item_name + " CRAFTED"
+	purchase_engrav_anim.visible = false
 	
 	var anim_startpos = purchase_item_anim.global_position
 	purchase_screen.visible = true
@@ -181,6 +188,37 @@ func _purchase_animation(item_data: Dictionary) -> void:
 	
 	await purchase_timer.timeout
 	purchase_item_anim.texture = item_texture
+	purchase_item_anim.global_position = anim_startpos
+	purchase_particles.emitting = false
+	purchase_particle_release.emitting = true
+	purchase_animator.play("completed")
+	purchase_item_anim.self_modulate = Color("ffff")
+	
+	purchase_anim_await_confirm = true
+	while (purchase_anim_await_confirm):
+		await get_tree().process_frame
+	
+	purchase_animator.play("end")
+	await purchase_animator.animation_finished
+	
+	purchase_screen.visible = false
+	purchase_animator.play("RESET")
+
+func merge_animation(tome_id: String, engraving_id: String) -> void:
+	purchase_item_anim.texture = GameData.get_weapon_sprite(tome_id)
+	purchase_engrav_anim.texture = GameData.get_engraving_sprite(engraving_id)
+	
+	purchase_item_name.text = "ENGRAVING MERGED"
+	purchase_engrav_anim.visible = false
+	
+	var anim_startpos = purchase_item_anim.global_position
+	purchase_screen.visible = true
+	purchase_animator.play("animation")
+	await purchase_animator.animation_finished
+	purchase_timer.start()
+	
+	await purchase_timer.timeout
+	purchase_engrav_anim.visible = true
 	purchase_item_anim.global_position = anim_startpos
 	purchase_particles.emitting = false
 	purchase_particle_release.emitting = true
@@ -209,6 +247,26 @@ func set_shop_items(shop_items: Array) -> void:
 		cauldron_options.add_child(option)
 		option.set_shop_data(item)
 		#speech_bubble_values.append(speech_bubble_comparasion(item))
+
+func open_menu(menu: ColorRect, menu_animator: AnimationPlayer) -> void:
+	interface_reference.player_reference.Active = false
+	menu.visible = true
+	menu_animator.play("display")
+
+func close_menu(menu: ColorRect, menu_animator: AnimationPlayer) -> void:
+	menu_animator.play_backwards("display")
+	await menu_animator.animation_finished
+	interface_reference.player_reference.Active = true
+	menu.visible = false
+
+func open_inventory() -> void: open_menu(inventory_menu, inventory_animator)
+func close_inventory() -> void: close_menu(inventory_menu, inventory_animator)
+
+func open_cauldron() -> void: open_menu(cauldron_menu, cauldron_anim)
+func close_cauldron() -> void: close_menu(cauldron_menu, cauldron_anim)
+
+func open_anvil() -> void: open_menu(anvil_menu, anvil_anim)
+func close_anvil() -> void: close_menu(anvil_menu, anvil_anim)
 
 func speech_bubble_comparasion(shop_item) -> Dictionary:
 	match shop_item["Type"]:
