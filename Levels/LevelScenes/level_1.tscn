@@ -36,6 +36,7 @@ game_reference = NodePath("..")
 player_reference = NodePath("../Player")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1821223764]
+visible = false
 color = Color(0.021087175, 0.024614584, 0.076047905, 1)
 
 [node name="Background" type="TileMapLayer" parent="." unique_id=1554251768]
@@ -310,7 +311,7 @@ position = Vector2(2208, 506)
 
 [node name="Torch" parent="Decoration" unique_id=1456614546 instance=ExtResource("4_1amxq")]
 position = Vector2(63, -14.000002)
-frame_progress = 0.8269277
+frame_progress = 0.935051
 
 [node name="Torch2" parent="Decoration" unique_id=415774936 instance=ExtResource("4_1amxq")]
 position = Vector2(310, -21)
@@ -372,6 +373,10 @@ tile_set = ExtResource("3_1amxq")
 [node name="EntryDoor" parent="." unique_id=1944414553 instance=ExtResource("4_h02w7")]
 position = Vector2(22, 0)
 
+[node name="ExitDoor" parent="." unique_id=1830940702 instance=ExtResource("10_iojvy")]
+position = Vector2(1375, 616)
+metadata/_edit_group_ = true
+
 [node name="Player" parent="." unique_id=1363555957 node_paths=PackedStringArray("game_reference", "interface_reference") instance=ExtResource("5_36gnf")]
 visible = false
 position = Vector2(186, 5)
@@ -393,6 +398,9 @@ position = Vector2(2094, 72)
 
 [node name="FilthNPC7" parent="." unique_id=440588951 instance=ExtResource("8_36gnf")]
 position = Vector2(2329, 649)
+
+[node name="FilthNPC10" parent="." unique_id=88037711 instance=ExtResource("8_36gnf")]
+position = Vector2(2096, 648)
 
 [node name="FilthNPC8" parent="." unique_id=1089031967 instance=ExtResource("8_36gnf")]
 position = Vector2(1730, 617)
@@ -434,7 +442,7 @@ shape = SubResource("RectangleShape2D_36gnf")
 position = Vector2(2502, 427)
 rotation = 1.5707964
 script = ExtResource("9_iojvy")
-spawn_list = [NodePath(""), NodePath("../FilthNPC7")]
+spawn_list = [NodePath("../FilthNPC10"), NodePath("../FilthNPC7")]
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnArea4" unique_id=932648885]
@@ -450,10 +458,6 @@ metadata/_edit_group_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnArea5" unique_id=622580813]
 position = Vector2(0, 76)
 shape = SubResource("RectangleShape2D_36gnf")
-
-[node name="ExitDoor" parent="." unique_id=1830940702 instance=ExtResource("10_iojvy")]
-position = Vector2(1375, 616)
-metadata/_edit_group_ = true
 
 [connection signal="area_entered" from="SpawnArea" to="SpawnArea" method="_on_area_entered"]
 [connection signal="area_entered" from="SpawnArea2" to="SpawnArea2" method="_on_area_entered"]
