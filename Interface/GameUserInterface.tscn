@@ -896,10 +896,12 @@ interface_reference = NodePath("../..")
 shop_reference = NodePath("..")
 purchase_interface = NodePath("../PurchaseScreen")
 
-[node name="AnvilInterface" parent="IntermediateInterface" unique_id=797824538 node_paths=PackedStringArray("interface_reference") instance=ExtResource("15_xk1xd")]
+[node name="AnvilInterface" parent="IntermediateInterface" unique_id=797824538 node_paths=PackedStringArray("interface_reference", "shop_interface_ref", "purchase_screen_reference") instance=ExtResource("15_xk1xd")]
 visible = false
 layout_mode = 1
 interface_reference = NodePath("../..")
+shop_interface_ref = NodePath("..")
+purchase_screen_reference = NodePath("../PurchaseScreen")
 
 [node name="PurchaseScreen" parent="IntermediateInterface" unique_id=1393672050 instance=ExtResource("21_ytdn0")]
 visible = false

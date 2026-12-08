@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cqbgd54b01rtc" path="res://Weapons/Projectiles/Friendly/TomeProjectiles/drowned/DrownedProjectile.gd" id="1_awtgk"]
 [ext_resource type="Shader" uid="uid://cradsv22svkdj" path="res://Resources/death_fire.gdshader" id="2_37ckq"]
-[ext_resource type="Texture2D" uid="uid://b1gafjq1l8g4" path="res://Weapons/Projectiles/Friendly/TomeProjectiles/skullbreak/skullbreak.png" id="3_lbn20"]
+[ext_resource type="Texture2D" uid="uid://d0sxmr7g4nbf8" path="res://Weapons/Projectiles/Friendly/TomeProjectiles/drowned/drowned.png" id="3_awtgk"]
 [ext_resource type="Texture2D" uid="uid://bb4pxdmcc20jf" path="res://Entities/particle.png" id="4_8a616"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1ay4j"]
@@ -86,7 +86,7 @@ texture = SubResource("GradientTexture2D_lub0m")
 [node name="Skull" type="Sprite2D" parent="." unique_id=1476525823]
 material = SubResource("ShaderMaterial_s2w2f")
 scale = Vector2(2, 2.0000002)
-texture = ExtResource("3_lbn20")
+texture = ExtResource("3_awtgk")
 
 [node name="Surrounding" type="GPUParticles2D" parent="." unique_id=1174731280]
 self_modulate = Color(0.8144998, 0.47000003, 1, 1)

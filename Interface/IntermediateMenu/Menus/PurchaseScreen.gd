@@ -82,7 +82,7 @@ func merge_animation(tome_id: String, engraving_id: String) -> void:
 	purchase_item_anim.texture = GameData.get_weapon_sprite(tome_id)
 	purchase_engrav_anim.texture = GameData.get_engraving_sprite(engraving_id)
 	
-	purchase_item_name.text = "ENGRAVING MERGED"
+	purchase_item_name.text = "ITEMS MERGED"
 	purchase_engrav_anim.visible = false
 	
 	var anim_startpos = purchase_item_anim.global_position
