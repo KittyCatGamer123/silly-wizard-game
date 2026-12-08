@@ -33,6 +33,7 @@ game_interface = NodePath("GameUI")
 entry_door = NodePath("EntryDoor")
 
 [node name="GameUI" parent="." unique_id=620931114 node_paths=PackedStringArray("game_reference", "player_reference") instance=ExtResource("2_pepjb")]
+visible = false
 game_reference = NodePath("..")
 player_reference = NodePath("../Player")
 

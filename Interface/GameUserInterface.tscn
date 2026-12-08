@@ -13,7 +13,7 @@
 [ext_resource type="Shader" uid="uid://do6hhl31g8ohl" path="res://Resources/text_glint.gdshader" id="10_nq6uu"]
 [ext_resource type="Shader" uid="uid://cradsv22svkdj" path="res://Resources/death_fire.gdshader" id="11_ajgvb"]
 [ext_resource type="Script" uid="uid://ci6iwpvgt737r" path="res://Interface/ShopInterface.gd" id="11_l4lje"]
-[ext_resource type="Texture2D" uid="uid://c4mjt6ndwrlky" path="res://Archive/Prototype/Sprites/DisplaySlots_0.png" id="12_63o1w"]
+[ext_resource type="Texture2D" uid="uid://duurflxjsjtu2" path="res://Interface/InterfaceAssets/inventory_icon.png" id="12_xk1xd"]
 [ext_resource type="PackedScene" uid="uid://yb2p3serqkbv" path="res://Interface/IntermediateMenu/Menus/InventoryInterface.tscn" id="13_ajgvb"]
 [ext_resource type="PackedScene" uid="uid://b5wttlulv1l5v" path="res://Interface/IntermediateMenu/Menus/CauldronInterface.tscn" id="14_nq6uu"]
 [ext_resource type="PackedScene" uid="uid://e8vsohsd67lw" path="res://Interface/IntermediateMenu/Menus/AnvilInterface.tscn" id="15_xk1xd"]
@@ -847,7 +847,7 @@ offset_right = -15.0
 offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("12_63o1w")
+texture = ExtResource("12_xk1xd")
 expand_mode = 1
 stretch_mode = 5
 
