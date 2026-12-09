@@ -1,5 +1,21 @@
 extends Node
 
+const LevelScenes: Dictionary = {
+	-99: "res://Levels/LevelScenes/Intermediate.tscn",
+	1: "res://Levels/LevelScenes/level_1.tscn",
+	2: "res://Levels/LevelScenes/Level_2.tscn",
+	3: "res://Levels/LevelScenes/Level_3.tscn",
+	4: "res://Levels/LevelScenes/Level_6.tscn"
+}
+
+func change_level(level_id: int) -> void:
+	if level_id in LevelScenes.keys():
+		var scene: PackedScene = load(LevelScenes[level_id])
+		await get_tree().physics_frame
+		get_tree().change_scene_to_packed(scene)
+	else:
+		get_tree().change_scene_to_file("res://Levels/DebugSelector/debug_level_select.tscn")
+
 func value_commas(value: int) -> String:
 	var num_str: String = str(abs(value))
 	var result: String = ""

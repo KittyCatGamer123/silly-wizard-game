@@ -52,9 +52,9 @@ func _ready() -> void:
 func reset_player_data() -> void:
 	LEVEL = 1
 	
-	#var base_tome = get_base_weapon_itemtype("basic")
-	var base_tome = get_base_weapon_itemtype("tesla")
-	base_tome["Engraving"] = get_base_engrave_itemtype("homing")
+	var base_tome = get_base_weapon_itemtype("basic")
+	#var base_tome = get_base_weapon_itemtype("tesla")
+	#base_tome["Engraving"] = get_base_engrave_itemtype("homing")
 	
 	PlayerInventory = {
 		"Weapons": [base_tome],
@@ -69,7 +69,7 @@ func reset_player_data() -> void:
 		"ChargeCast": {}
 	}
 	
-	DEV_dummy_inventory_items()
+	#DEV_dummy_inventory_items()
 	set_loadout_weapon(0)
 
 func DEV_dummy_inventory_items() -> void:
@@ -147,7 +147,7 @@ func set_engraving_level(weapon_data: Dictionary, level: int) -> void:
 func get_base_weapon_itemtype(weapon_id: String) -> Dictionary:
 	var reference_item = GameTools.get_dict_by_keyval(WeaponData, "Id", weapon_id)
 	if reference_item == {}:
-		print("WeaponId: ", weapon_id, " cannot be found!")
+		print("get_base_weapon_itemtype: ", weapon_id, " cannot be found!")
 		return {}
 	
 	var itemtype = {
@@ -164,7 +164,7 @@ func get_base_weapon_itemtype(weapon_id: String) -> Dictionary:
 func get_base_engrave_itemtype(engrave_id: String) -> Dictionary:
 	var reference_item = GameTools.get_dict_by_keyval(EngravingData, "Id", engrave_id)
 	if reference_item == {}:
-		print("EngraveId: ", engrave_id, " cannot be found!")
+		print("get_base_engrave_itemtype: ", engrave_id, " cannot be found!")
 		return {}
 	
 	var itemtype = {

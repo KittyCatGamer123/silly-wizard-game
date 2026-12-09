@@ -38,7 +38,6 @@ game_reference = NodePath("..")
 player_reference = NodePath("../Player")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1794355624]
-visible = false
 color = Color(0.021087175, 0.024614584, 0.076047905, 1)
 
 [node name="Background" type="TileMapLayer" parent="." unique_id=1443628193]

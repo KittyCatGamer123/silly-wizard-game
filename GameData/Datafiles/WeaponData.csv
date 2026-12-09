@@ -1,12 +1,12 @@
 Name,Id,BaseDamage,Knockback,UseTime,Mana,Lifetime,ProjSpeed,Colour1,Colour2,EssenceCost,CraftRequires,Desc
-Basic,basic,3.0,150,0.75,15,1.5,400,#d66e4bc8,#d6bf65a5,15,,A tome with a simple projectile. Designed to be evolved into other tomes.
-Riptide,riptide,7.0,600,0.75,35,3,200,#00dbc98a,#0080c4d7,50,basic,Shoots a large slow but high-knockback ball of water.
-Skullbreak,skullbreak,6.0,150,0.65,25,1.5,300,#6100b0bd,#6100b0bd,50,basic,Shoots small skulls which weaken enemies.
-Tesla,tesla,5.0,200,0.6,20,1,600,#5e00ff76,#ff1ab245,50,basic,Shoots burst of lightning which chains to other enemies.
-Fireball,fireball,6.0,300,0.8,20,2.5,300,#d936007c,#d936007c,50,basic,Shoots balls of fire - bouncing 3 times with gravity. Sets enemies alight.
-Drowned,drowned,10.0,600,0.75,35,1.5,200,#00ccff87,#8000ff87,350,riptide+skullbreak,Shoots large slow skulls with massive knockback and weaken.
-Hydropower,hydropower,6.0,300,0.7,25,1.5,400,#00ccffaa,#ff1ab245,350,riptide+tesla,Chained attacks knock enemies away from the player.
-Flamewall,flamewall,7.0,300,0.8,30,2.5,250,#00ccffaa,#d936007c,350,riptide+fireball,Fireballs release a ring of fire for some time and alight enemies.
-Vicarious,vicarious,6.0,100,0.65,25,1,400,#6100b0bd,#ff1ab2aa,350,skullbreak+tesla,Chained attacks weaken other enemies.
-Darkflame,darkflame,8.0,300,0.8,25,2.5,300,#6100b0bd,#d936007c,350,skullbreak+fireball,Fireballs bounce once more and weaken enemies on hit.
-Plasma,plasma,7.0,200,0.7,25,2.5,450,#d936007c,#ff1ab2aa,350,tesla+fireball,Fireballs shoot out chained lightning which sets other enemies alight when hit.
+Basic,basic,5,200,0.65,15,1.5,400,#d66e4bc8,#d6bf65a5,15,,A tome with a simple projectile. Designed to be evolved into other tomes.
+Riptide,riptide,11,600,0.65,35,3,200,#00dbc98a,#0080c4d7,35,basic,Shoots a large slow but high-knockback whirlpool.
+Skullbreak,skullbreak,9,250,0.55,25,1.5,300,#6100b0bd,#6100b0bd,35,basic,Shoots small skulls which weaken enemies.
+Tesla,tesla,8,200,0.5,20,1,600,#5e00ff76,#ff1ab245,35,basic,Shoots burst of lightning which chains to other enemies.
+Fireball,fireball,8,300,0.7,20,2.5,300,#d936007c,#d936007c,35,basic,Shoots balls of fire - bouncing 3 times with gravity. Sets enemies alight.
+Drowned,drowned,16,600,0.65,35,1.5,200,#00ccff87,#8000ff87,200,riptide+skullbreak,Shoots large slow skulls with massive knockback and weaken.
+Hydropower,hydropower,12,300,0.6,25,1.5,400,#00ccffaa,#ff1ab245,200,riptide+tesla,Chained attacks knock enemies away from the player.
+Flamewall,flamewall,13,100,0.7,30,2.5,250,#00ccffaa,#d936007c,200,riptide+fireball,Fireballs release a ring of fire for some time and alight enemies.
+Vicarious,vicarious,15,100,0.55,25,1,600,#6100b0bd,#ff1ab2aa,200,skullbreak+tesla,Chained attacks weaken other enemies.
+Darkflame,darkflame,14,100,0.7,25,2.5,300,#6100b0bd,#d936007c,200,skullbreak+fireball,Fireballs bounce once more and weaken enemies on hit.
+Plasma,plasma,13,200,0.6,25,2.5,450,#d936007c,#ff1ab2aa,200,tesla+fireball,Fireballs shoot out chained lightning which sets other enemies alight when hit.

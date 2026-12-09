@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cyxhm52pkrv86"]
+
+[ext_resource type="FontFile" uid="uid://bcrta3hfgkhp2" path="res://Resources/YoungSerif-Regular.ttf" id="1_g3rul"]
+[ext_resource type="Script" uid="uid://bs4kr538ox7qp" path="res://Levels/DebugSelector/debug_level_select.gd" id="1_kxfnw"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2r7yj"]
+font = ExtResource("1_g3rul")
+font_size = 32
+
+[node name="DebugLevelSelect" type="ColorRect" unique_id=506915509]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.038397167, 0.038397167, 0.03839716, 1)
+script = ExtResource("1_kxfnw")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=2053381224]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 293.0
+offset_top = 294.0
+offset_right = -293.0
+offset_bottom = -111.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=391346113]
+custom_minimum_size = Vector2(614, 0)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="." unique_id=1052033383]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -319.0
+offset_top = -174.0
+offset_right = 319.0
+offset_bottom = -92.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Level Selector"
+label_settings = SubResource("LabelSettings_2r7yj")
+horizontal_alignment = 1
+vertical_alignment = 1

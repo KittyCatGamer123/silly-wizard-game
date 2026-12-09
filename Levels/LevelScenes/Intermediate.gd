@@ -61,11 +61,11 @@ func generate_shop_item(item_type_override: ShopItem.ShopIds = -1) -> Dictionary
 		shop_item["Type"] = item_type_override
 	
 	if shop_item["Type"] == ShopItem.ShopIds.Tome:
-		# 80% Evolution if possible, 20% Basic
+		# 60% Evolution if possible, 40% Basic
 		var evolution_options = find_evolution_options()
 		var luck_roll: int = randi_range(1,10)
 		
-		if (!evolution_options.is_empty()) and (luck_roll <= 8):
+		if (!evolution_options.is_empty()) and (luck_roll <= 6):
 			shop_item["ItemId"] = evolution_options.pick_random()
 		else:
 			var base_tome = GameData.get_base_weapon_itemtype("basic")
@@ -76,21 +76,24 @@ func generate_shop_item(item_type_override: ShopItem.ShopIds = -1) -> Dictionary
 	
 	return shop_item
 
+const item_type_weights = {
+	ShopItem.ShopIds.Tome: 50,
+	ShopItem.ShopIds.Engraving: 30,
+	#ShopItem.ShopIds.Accessory: 5,
+	#ShopItem.ShopIds.Instant: 10
+}
+
+var total_item_weights: int = -1
+
 ## Picks a ShopID for shop generation using weighted values
 func get_weighted_item_type() -> ShopItem.ShopIds:
-	const type_weights = {
-		ShopItem.ShopIds.Tome: 50,
-		ShopItem.ShopIds.Engraving: 30,
-		ShopItem.ShopIds.Accessory: 5,
-		ShopItem.ShopIds.Instant: 10
-	}
+	if total_item_weights == -1:
+		for weight in item_type_weights.values(): 
+			total_item_weights += weight
 	
-	var total_weights: int = 0
-	for weight in type_weights.values(): total_weights += weight
-	
-	var roll: int = randi_range(1, total_weights)
-	for shop_id in type_weights:
-		roll -= type_weights[shop_id]
+	var roll: int = randi_range(1, total_item_weights)
+	for shop_id in item_type_weights:
+		roll -= item_type_weights[shop_id]
 		if roll <= 0:
 			return shop_id
 	

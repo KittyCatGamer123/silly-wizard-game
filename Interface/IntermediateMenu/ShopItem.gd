@@ -44,7 +44,7 @@ func set_shop_data(incoming_shop_data: Dictionary) -> void:
 		
 		ShopIds.Engraving:
 			ItemData = GameTools.get_dict_by_keyval(GameData.EngravingData, "Id", ShopData["ItemId"])
-			InventoryItemData = GameData.get_base_weapon_itemtype(ShopData["ItemId"])
+			InventoryItemData = GameData.get_base_engrave_itemtype(ShopData["ItemId"])
 			ItemCost = ItemData["EssenceCost"]
 	
 	set_shop_visuals()

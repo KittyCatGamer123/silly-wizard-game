@@ -5,10 +5,12 @@ var Active: bool = true
 @export var game_reference: MainGame
 @export var interface_reference: GameUI
 
+var cheats_nodamage: bool = true
+
 var HP: float = 100
 var hp_max: float = 100
-var MP: float = 150
-var mp_max: float = 150
+var MP: float = 200
+var mp_max: float = 200
 var alive: bool = true
 
 var max_speed = 165
@@ -19,7 +21,8 @@ var previous_direction: int = 0
 
 var AltCharging: bool = false
 var alt_charge_time: float = 0.0
-var alt_charge_limit: float = 1.75
+var alt_charge_limit: float = 1.6
+const alt_charge_mult: float = 3.0 # Mana * Mult for Cast
 
 @onready var altcast_tome: Sprite2D = $Tome
 @onready var altcast_engraving: Sprite2D = $Tome/Engraving
@@ -81,7 +84,7 @@ func _input(event: InputEvent) -> void:
 		return
 	
 	if event is InputEventMouseButton:
-		if (event.button_index == MOUSE_BUTTON_RIGHT) and MP > 10:
+		if (event.button_index == MOUSE_BUTTON_RIGHT) and MP > (loadout_data["Weapon"]["Mana"] * alt_charge_mult):
 			AltCharging = event.pressed
 			alt_effect.emitting = event.pressed
 		
@@ -163,10 +166,10 @@ func use_weapon_alt_cast() -> void:
 	for pnt in projectile_directions:
 		create_weapon_projectile(alt_cast_position.global_position, pnt)
 	
-	MP = 0
+	MP -= loadout_data["Weapon"]["Mana"] * alt_charge_mult
 	interface_reference.player_values_changed()
 	
-	await get_tree().create_timer(2).timeout
+	await get_tree().create_timer(1.5).timeout
 	weapon_is_using = false
 
 func update_animation(direction: float) -> void:
@@ -232,7 +235,10 @@ func recieve_health(hp_income: float) -> void:
 	HP = min(HP, hp_max)
 	interface_reference.player_values_changed()
 
-func recieve_damage(dmg: float, knockback_force: float, src_position: Vector2) -> void:#
+func recieve_damage(dmg: float, knockback_force: float, src_position: Vector2) -> void:
+	if cheats_nodamage:
+		return
+	
 	if damage_area.monitoring == false:
 		return
 	

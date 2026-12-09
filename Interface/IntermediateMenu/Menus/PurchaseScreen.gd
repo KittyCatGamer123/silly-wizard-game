@@ -58,6 +58,7 @@ func purchase_animation(item_data: Dictionary) -> void:
 	visible = true
 	purchase_animator.play("animation")
 	await purchase_animator.animation_finished
+	purchase_particle_release.visible = true
 	purchase_timer.start()
 	
 	await purchase_timer.timeout
@@ -76,6 +77,7 @@ func purchase_animation(item_data: Dictionary) -> void:
 	await purchase_animator.animation_finished
 	
 	visible = false
+	purchase_particle_release.visible = false
 	purchase_animator.play("RESET")
 
 func merge_animation(tome_id: String, engraving_id: String) -> void:
