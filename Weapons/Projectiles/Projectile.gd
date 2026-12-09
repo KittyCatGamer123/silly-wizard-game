@@ -36,7 +36,7 @@ func _process(delta: float) -> void:
 	if time_alive >= projectile_lifetime:
 		end_projectile()
 
-func projectile_modifier_calculations(weapon_data: Dictionary, mods: Dictionary) -> Dictionary:
+func projectile_modifier_calculations(weapon_data: Dictionary, mods: Dictionary) -> Dictionary:	
 	for mod_key in mods.keys():
 		var mod_dat = mods[mod_key]
 		

@@ -5,7 +5,7 @@ var Active: bool = true
 @export var game_reference: MainGame
 @export var interface_reference: GameUI
 
-var cheats_nodamage: bool = true
+var cheats_nodamage: bool = false
 
 var HP: float = 100
 var hp_max: float = 100
@@ -133,9 +133,7 @@ func use_weapon() -> void:
 		if engrave_data["Id"] == "echoing":
 			# Multiply second projectile damage by Engrave Value after a small time
 			await get_tree().create_timer(0.15).timeout
-			create_weapon_projectile(start_pos, get_global_mouse_position(), {
-				"Damage": { "Op": OP_MULTIPLY, "Value": engrave_data["Value"] }
-			})
+			create_weapon_projectile(start_pos, get_global_mouse_position())
 		
 		elif engrave_data["Id"] == "swift":
 			weapon_use_timer *= engrave_data["Value"]
@@ -294,6 +292,9 @@ func move_camera_offset(horizontal_dir: int, vertical_dir: int):
 
 func update_loadout(data: Dictionary) -> void:
 	var projectile_path = "res://Weapons/Projectiles/Friendly/TomeProjectiles/{0}/{0}.tscn".replace("{0}", data["Weapon"]["Id"])
-	
 	loadout_data = data
 	loadout_projectile = load(projectile_path)
+	
+	if !loadout_data["Weapon"]["Engraving"].is_empty():
+		var engraving_sprite: Texture2D = GameData.get_engraving_sprite(loadout_data["Weapon"]["Engraving"]["Id"])
+		altcast_engraving.texture = engraving_sprite
