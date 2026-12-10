@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://qd2sqdyk33f"]
+
+[ext_resource type="Script" uid="uid://ltmhu4duu7lo" path="res://Entities/Enemies/EnemyBat.gd" id="1_xbnrh"]
+[ext_resource type="Shader" uid="uid://cradsv22svkdj" path="res://Resources/death_fire.gdshader" id="2_xc43s"]
+[ext_resource type="Texture2D" uid="uid://dejlnevh6rugc" path="res://Entities/Enemies/EnemyBatSheet.png" id="3_lgyxg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2h8u4"]
+shader = ExtResource("2_xc43s")
+shader_parameter/progress = 0.0
+shader_parameter/sprite_size = Vector2(32, 32)
+shader_parameter/origin = Vector2(0, 0)
+shader_parameter/borderWidth = 6.0
+shader_parameter/burnMult = 12.0
+shader_parameter/pixel_size = 1.0
+shader_parameter/blend_steps = 4.0
+shader_parameter/rectColor = Color(1, 1, 1, 1)
+shader_parameter/burnColor = Color(1, 0.4, 0.05, 1)
+shader_parameter/charColor = Color(0.1, 0.05, 0.05, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0es3a"]
+atlas = ExtResource("3_lgyxg")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_spu5f"]
+atlas = ExtResource("3_lgyxg")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2g0g"]
+atlas = ExtResource("3_lgyxg")
+region = Rect2(128, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52vns"]
+atlas = ExtResource("3_lgyxg")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p2ekx"]
+atlas = ExtResource("3_lgyxg")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5rxj"]
+atlas = ExtResource("3_lgyxg")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ltibt"]
+atlas = ExtResource("3_lgyxg")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2h8u4"]
+atlas = ExtResource("3_lgyxg")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g071i"]
+atlas = ExtResource("3_lgyxg")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ot3e2"]
+atlas = ExtResource("3_lgyxg")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1ay4j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0es3a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_spu5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k2g0g")
+}],
+"loop": 0,
+"name": &"dive",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52vns")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2ekx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u5rxj")
+}],
+"loop": 1,
+"name": &"flap",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ltibt")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2h8u4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g071i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ot3e2")
+}],
+"loop": 0,
+"name": &"wakeup",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2h8u4"]
+size = Vector2(19, 18)
+
+[sub_resource type="Gradient" id="Gradient_ltibt"]
+offsets = PackedFloat32Array(0, 0.71686745)
+colors = PackedColorArray(0.66591525, 1.3971648, 1.3606025, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2h8u4"]
+gradient = SubResource("Gradient_ltibt")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ltibt"]
+size = Vector2(18.999998, 31)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ay4j"]
+size = Vector2(236, 272)
+
+[node name="EnemyBat" type="CharacterBody2D" unique_id=738838973 groups=["Enemy"]]
+collision_layer = 0
+motion_mode = 1
+script = ExtResource("1_xbnrh")
+max_speed = 200
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1254584209]
+material = SubResource("ShaderMaterial_2h8u4")
+sprite_frames = SubResource("SpriteFrames_1ay4j")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1595073703]
+position = Vector2(-0.5, 7)
+shape = SubResource("RectangleShape2D_2h8u4")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1168867983]
+position = Vector2(0, -2.7500038)
+scale = Vector2(1.4375, 1.4947454)
+energy = 0.75
+texture = SubResource("GradientTexture2D_2h8u4")
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=437696101]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=903216746]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_ltibt")
+debug_color = Color(0.7, 0, 0.3733333, 0.41960785)
+
+[node name="WakeupRadius" type="Area2D" parent="." unique_id=1567618944]
+visible = false
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WakeupRadius" unique_id=1151074762]
+position = Vector2(0, 57)
+shape = SubResource("RectangleShape2D_1ay4j")
+
+[connection signal="area_entered" from="AttackArea" to="." method="attack_area_area_entered"]
+[connection signal="area_entered" from="WakeupRadius" to="." method="wakeup_radius_entered"]

@@ -5,7 +5,8 @@ const LevelScenes: Dictionary = {
 	1: "res://Levels/LevelScenes/level_1.tscn",
 	2: "res://Levels/LevelScenes/Level_2.tscn",
 	3: "res://Levels/LevelScenes/Level_3.tscn",
-	4: "res://Levels/LevelScenes/Level_6.tscn"
+	4: "res://Levels/LevelScenes/Level_4.tscn",
+	5: "res://Levels/LevelScenes/level_5.tscn"
 }
 
 func change_level(level_id: int) -> void:

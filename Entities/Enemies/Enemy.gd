@@ -114,7 +114,7 @@ func _physics_process(delta: float) -> void:
 	
 	movement_handling(delta)
 	
-	if not is_on_floor():
+	if (not is_on_floor()) and motion_mode == MOTION_MODE_GROUNDED:
 		velocity += get_gravity() * delta
 	
 	knockback_velocity = move_toward(knockback_velocity, 0.0, knockback_friction * delta)
