@@ -90,6 +90,10 @@ frame_progress = 0.7296035
 position = Vector2(1141, -310)
 frame_progress = 0.7296035
 
+[node name="Torch13" parent="Decoration" unique_id=571685861 instance=ExtResource("4_pjv3q")]
+position = Vector2(737, -282)
+frame_progress = 0.7296035
+
 [node name="Torch5" parent="Decoration" unique_id=193811374 instance=ExtResource("4_pjv3q")]
 position = Vector2(1331, -52)
 frame_progress = 0.7296035
