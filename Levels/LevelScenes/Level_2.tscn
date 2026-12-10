@@ -38,6 +38,7 @@ game_reference = NodePath("..")
 player_reference = NodePath("../Player")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=894439066]
+visible = false
 color = Color(0.021087175, 0.024614584, 0.076047905, 1)
 
 [node name="Background" type="TileMapLayer" parent="." unique_id=423068519]
@@ -370,14 +371,11 @@ shape = SubResource("RectangleShape2D_0irwi")
 [node name="EnemyCaster3" parent="." unique_id=969578551 instance=ExtResource("6_aivt8")]
 position = Vector2(1843.0001, -152)
 
-[node name="EnemyCaster4" parent="." unique_id=1019791708 instance=ExtResource("6_aivt8")]
-position = Vector2(2046, -248.00002)
-
 [node name="SpawnArea3" type="Area2D" parent="." unique_id=324847733 node_paths=PackedStringArray("spawn_list")]
 position = Vector2(1845.9999, -398)
 rotation = 0.5235988
 script = ExtResource("7_567vg")
-spawn_list = [NodePath("../EnemyCaster3"), NodePath("../EnemyCaster4")]
+spawn_list = [NodePath("../EnemyCaster3")]
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnArea3" unique_id=2071435883]
@@ -390,13 +388,10 @@ position = Vector2(2732, -408.00003)
 [node name="FilthNPC4" parent="." unique_id=802893391 instance=ExtResource("8_0irwi")]
 position = Vector2(2800, -280)
 
-[node name="FilthNPC5" parent="." unique_id=723227620 instance=ExtResource("8_0irwi")]
-position = Vector2(2701, -280)
-
 [node name="SpawnArea4" type="Area2D" parent="." unique_id=1558010137 node_paths=PackedStringArray("spawn_list")]
 position = Vector2(2434, -402)
 script = ExtResource("7_567vg")
-spawn_list = [NodePath("../EnemyCaster5"), NodePath("../FilthNPC5"), NodePath("../FilthNPC4")]
+spawn_list = [NodePath("../EnemyCaster5"), NodePath("../FilthNPC4")]
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnArea4" unique_id=2097803397]
@@ -412,21 +407,15 @@ position = Vector2(3615, 72)
 [node name="FilthNPC7" parent="." unique_id=2088740006 instance=ExtResource("8_0irwi")]
 position = Vector2(3775, 104.00001)
 
-[node name="EnemyCaster7" parent="." unique_id=2035102120 instance=ExtResource("6_aivt8")]
-position = Vector2(3680.0002, -88)
-
 [node name="SpawnArea5" type="Area2D" parent="." unique_id=1917094278 node_paths=PackedStringArray("spawn_list")]
 position = Vector2(3370, -2)
 script = ExtResource("7_567vg")
-spawn_list = [NodePath("../EnemyCaster6"), NodePath("../FilthNPC6"), NodePath("../FilthNPC7"), NodePath("../EnemyCaster7")]
+spawn_list = [NodePath("../EnemyCaster6"), NodePath("../FilthNPC6"), NodePath("../FilthNPC7")]
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnArea5" unique_id=1293193729]
 position = Vector2(0, 76)
 shape = SubResource("RectangleShape2D_0irwi")
-
-[node name="EnemyCaster8" parent="." unique_id=1526960278 instance=ExtResource("6_aivt8")]
-position = Vector2(3536.0002, -408)
 
 [node name="EnemyCaster9" parent="." unique_id=1056385118 instance=ExtResource("6_aivt8")]
 position = Vector2(3688, -440)
@@ -440,7 +429,7 @@ position = Vector2(3598, -600)
 [node name="SpawnArea6" type="Area2D" parent="." unique_id=1725055317 node_paths=PackedStringArray("spawn_list")]
 position = Vector2(3370, -386)
 script = ExtResource("7_567vg")
-spawn_list = [NodePath("../EnemyCaster8"), NodePath("../EnemyCaster9"), NodePath("../FilthNPC8"), NodePath("../FilthNPC9")]
+spawn_list = [NodePath("../EnemyCaster9"), NodePath("../FilthNPC8"), NodePath("../FilthNPC9")]
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnArea6" unique_id=1558217134]
