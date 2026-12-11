@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dejlnevh6rugc" path="res://Entities/Enemies/EnemyBatSheet.png" id="3_lgyxg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2h8u4"]
+resource_local_to_scene = true
 shader = ExtResource("2_xc43s")
 shader_parameter/progress = 0.0
 shader_parameter/sprite_size = Vector2(32, 32)
